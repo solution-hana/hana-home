@@ -18,6 +18,7 @@ export function Directions() {
       direction="column"
     >
       <Heading
+        as='h1'
         mb={0}
         fontWeight="bold"
         color="gray.800"

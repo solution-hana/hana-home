@@ -16,6 +16,7 @@ import {
 } from './constants';
 import { COLUMNS, findColumn } from './columns';
 import { NEWS, findNews } from './news';
+import type { ColumnInline } from '@/types/column';
 
 // canonical·og:url·JSON-LD가 공유하는 기준 도메인
 export const SITE_URL = 'https://www.solutionhana.co.kr';
@@ -307,6 +308,119 @@ function buildNewsArticleJsonLd(pathname: string) {
   };
 }
 
+// 본문 조각(굵은 글자 포함)을 구조화 데이터용 일반 글자로 바꾼다
+function inlineToText(inlines: ColumnInline[]) {
+  return inlines.map((inline) => (typeof inline === 'string' ? inline : inline.strong)).join('');
+}
+
+// 태양광 정보 상세의 질문과 답을 FAQPage 노드로 만든다.
+// 화면에 실제로 보이는 것만 쓴다: 질문형 제목 + 맨 위 '짧은 답', 본문의 '자주 묻는 질문' 블록.
+function buildColumnFaqJsonLd(pathname: string) {
+  const column = findColumn(pathname.match(/^\/promotion\/column\/([^/]+)\/?$/)?.[1]);
+
+  if (!column) {
+    return undefined;
+  }
+
+  const questions: { question: string; answer: string }[] = [];
+  const titleQuestionEnd = column.title.indexOf('?');
+
+  if (titleQuestionEnd !== -1) {
+    questions.push({
+      question: column.title.slice(0, titleQuestionEnd + 1),
+      answer: inlineToText(column.answer),
+    });
+  }
+
+  column.blocks.forEach((block) => {
+    if (block.type === 'faq') {
+      questions.push(...block.items);
+    }
+  });
+
+  if (questions.length === 0) {
+    return undefined;
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${SITE_URL}/promotion/column/${column.slug}#faqpage`,
+    mainEntity: questions.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+// 계산 도구인 예상 수익 계산기는 서비스 소개가 아니라서 뺀다
+const SERVICE_PATHS = [
+  '/business/solar-home',
+  '/business/solar-parking',
+  '/business/ppa',
+  '/business/rps',
+  '/business/re100',
+  '/business/re-powering',
+  '/business/solar-cleaning',
+];
+
+// 사업 소개 쪽을 Service 노드로 만든다
+function buildServiceJsonLd(pathname: string) {
+  const path = pathname.replace(/\/+$/, '');
+
+  if (!SERVICE_PATHS.includes(path)) {
+    return undefined;
+  }
+
+  const { title, description } = PAGE_SEO[path];
+  const name = title.split(' | ')[0];
+  const url = `${SITE_URL}${path}`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name,
+    serviceType: name,
+    description,
+    url,
+    provider: { '@id': ORGANIZATION_ID },
+    areaServed: { '@type': 'Country', name: '대한민국' },
+  };
+}
+
+// 공지사항 상세는 DB에서 불러온 글로 Article 노드를 만든다
+export function buildNoticeArticleJsonLd(notice: {
+  id: number | string;
+  title: string;
+  content_text?: string | null;
+  created_at: Date | string;
+  updated_at?: Date | string | null;
+}) {
+  const url = `${SITE_URL}/support/notice/${notice.id}`;
+  const datePublished = new Date(notice.created_at).toISOString();
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: notice.title,
+    description: buildNoticeSeo(notice.title, notice.content_text ?? '').description,
+    datePublished,
+    dateModified: notice.updated_at ? new Date(notice.updated_at).toISOString() : datePublished,
+    url,
+    mainEntityOfPage: url,
+    image: OG_IMAGE_URL,
+    inLanguage: 'ko-KR',
+    author: { '@id': ORGANIZATION_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+  };
+}
+
 export function resolveJsonLd(pathname: string) {
   const nodes: object[] = [buildOrganizationJsonLd()];
 
@@ -322,6 +436,18 @@ export function resolveJsonLd(pathname: string) {
 
   if (columnArticle) {
     nodes.push(columnArticle);
+  }
+
+  const columnFaq = buildColumnFaqJsonLd(pathname);
+
+  if (columnFaq) {
+    nodes.push(columnFaq);
+  }
+
+  const service = buildServiceJsonLd(pathname);
+
+  if (service) {
+    nodes.push(service);
   }
 
   const newsArticle = buildNewsArticleJsonLd(pathname);

@@ -161,6 +161,7 @@ export default function ProfitCalculator() {
       <Impactor direction="bottom" once>
         <Box px={{ base: 6, md: 8 }}>
           <Heading
+            as='h1'
             mb={4}
             size="5xl"
             color="gray.800"

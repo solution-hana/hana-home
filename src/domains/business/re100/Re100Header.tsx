@@ -64,6 +64,7 @@ export default function Re100Header() {
         transition="all 1.5s ease-in-out"
       >
         <Heading
+          as='h1'
           fontSize={{ base: '24px', md: '32px', lg: '48px' }}
           fontWeight="bold"
           color="white"
