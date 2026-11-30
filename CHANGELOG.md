@@ -7,6 +7,12 @@
 
 ## [Unreleased]
 
+## [1.6.11] - 2026-11-30
+
+### Added
+
+- 검색·AI 노출(GEO): 쪽별 h1 지정, 법인명(주식회사 하나솔루션) 표기, `/llms.txt`, 칼럼 FAQPage·사업 Service·공지 Article 구조화 데이터
+
 ## [1.6.10] - 2026-11-30
 
 ### Fixed
