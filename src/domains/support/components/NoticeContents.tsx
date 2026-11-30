@@ -42,6 +42,7 @@ export default function NoticeContents() {
         mb={4}
       >
         <Heading
+          as="h1"
           fontWeight="bold"
           color="gray.800"
           letterSpacing="0.02em"

@@ -157,6 +157,7 @@ export default function InquiryForm() {
         justifyContent="center"
       >
         <Heading
+          as='h1'
           mb={4}
           fontSize={{ base: '28px', sm: '32px', md: '36px', lg: '48px' }}
           color="gray.800"

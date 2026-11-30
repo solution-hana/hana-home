@@ -55,6 +55,38 @@ export function useSeoOverride(seo: PageSeo | undefined) {
   }, [title, description]);
 }
 
+const JSON_LD_EXTRA_ELEMENT_ID = 'page-json-ld-extra';
+
+/**
+ * 비동기로 불러온 데이터로 만든 JSON-LD를 따로 덧붙일 때 사용하는 훅 (예: 공지사항 상세의 Article)
+ *
+ * 경로 기준 JSON-LD(useSeo)는 그대로 두고 별도 script 요소에 넣으며, 화면을 떠나면 지운다.
+ */
+export function useJsonLdExtra(node: object | undefined) {
+  const serialized = node ? serializeJsonLd([node]) : undefined;
+
+  useEffect(() => {
+    if (!serialized) {
+      return undefined;
+    }
+
+    let element = document.getElementById(JSON_LD_EXTRA_ELEMENT_ID);
+
+    if (!element) {
+      element = document.createElement('script');
+      element.id = JSON_LD_EXTRA_ELEMENT_ID;
+      element.setAttribute('type', 'application/ld+json');
+      document.head.appendChild(element);
+    }
+
+    element.textContent = serialized;
+
+    return () => {
+      document.getElementById(JSON_LD_EXTRA_ELEMENT_ID)?.remove();
+    };
+  }, [serialized]);
+}
+
 function buildCanonicalUrl(pathname: string) {
   const normalizedPath = pathname.replace(/\/+$/, '');
 

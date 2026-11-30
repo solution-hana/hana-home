@@ -42,6 +42,7 @@ export function IntroHeader(props: IntroHeaderProps) {
       />
       
       <Text
+        as='h1'
         p={4}
         ref={ref}
         color="gray.700"

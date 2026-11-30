@@ -22,6 +22,7 @@ export default function FAQContents() {
       position="relative"
     >
       <Heading
+        as='h1'
         mb={8}
         fontWeight="bold"
         color="gray.800"
