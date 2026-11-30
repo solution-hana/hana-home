@@ -182,6 +182,8 @@ export function buildOrganizationJsonLd() {
     '@type': 'Organization',
     '@id': ORGANIZATION_ID,
     name: COMPANY_NAME,
+    legalName: '주식회사 하나솔루션',
+    alternateName: ['(주)하나솔루션', '하나솔루션'],
     url: SITE_URL,
     logo: `${SITE_URL}/favicon-512.png`,
     image: OG_IMAGE_URL,

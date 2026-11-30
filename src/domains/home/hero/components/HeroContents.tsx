@@ -24,6 +24,7 @@ export default function HeroContents() {
         >
           <Impactor direction='bottom'>
             <Heading
+              as='h1'
               mb={8}
               color="white"
               fontWeight="700"
