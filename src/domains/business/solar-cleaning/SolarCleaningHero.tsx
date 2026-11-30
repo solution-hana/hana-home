@@ -47,6 +47,7 @@ export default function SolarCleaningHero() {
         mb={24}
       >
         <Text
+          as="h1"
           fontFamily="pretendard"
           fontSize={{ base: '3rem', md: '3rem', lg: '4rem' }}
           fontWeight={800}

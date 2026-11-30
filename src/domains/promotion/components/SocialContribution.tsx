@@ -112,6 +112,7 @@ export default function SocialContribution() {
           width="100%"
         >
           <Heading
+            as='h1'
             mb={4}
             color="white"
             fontWeight="800"

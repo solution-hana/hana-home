@@ -17,6 +17,9 @@ export default function SubHero() {
   const title = currentInfo?.title;
   const subtitle = currentInfo?.subtitle;
 
+  // 시공사례 쪽은 본문에 따로 제목이 없어 이 제목이 그 쪽의 h1이다. 다른 쪽은 본문 제목이 h1이다.
+  const isPageTitle = location.pathname.startsWith('/portfolio');
+
   if (!currentInfo) return null;
 
   return (
@@ -85,6 +88,7 @@ export default function SubHero() {
         animation='slide-from-right-custom 2s ease-in-out forwards'
       >
         <Heading
+          as={isPageTitle ? 'h1' : 'h2'}
           color='white'
           fontWeight='medium'
           letterSpacing='0.04em'

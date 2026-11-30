@@ -87,6 +87,7 @@ export default function RepoweringHeader() {
         justifyContent="center"
       >
         <Heading
+          as='h1'
           mb={10}
           fontWeight="bold"
           color="gray.800"
