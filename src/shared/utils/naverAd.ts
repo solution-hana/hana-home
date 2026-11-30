@@ -29,7 +29,8 @@ let scriptPromise: Promise<boolean> | null = null;
 function isEnabled() {
   if (!NAVER_AD_SITE_ID) return false;
   if (typeof window === 'undefined') return false;
-  if (navigator.webdriver) return false;
+  // 프리렌더(빌드 중 127.0.0.1)와 로컬 개발 화면에서만 끈다. 자동화 브라우저 여부(navigator.webdriver)로는 막지 않는다.
+  if (['127.0.0.1', 'localhost'].includes(window.location.hostname)) return false;
   if (window.location.pathname.startsWith('/hana/back')) return false;
 
   return true;
