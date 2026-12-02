@@ -1,6 +1,7 @@
 import { Box, Button, Heading, Stack, Text } from '@chakra-ui/react';
 
 import { COMPANY_KAKAO_ADD_FRIEND_URL, COMPANY_KAKAO_CHAT_URL, COMPANY_PHONE_HREF, COMPANY_PHONE_NUMBER } from '@/shared/config/constants';
+import { countLead, trackKakaoClick } from '@/shared/utils/leadCounter';
 import { trackNaverAdConversion } from '@/shared/utils/naverAd';
 import { LucideMessageCircle, LucideUserPlus } from 'lucide-react';
 
@@ -22,7 +23,7 @@ export default function FooterSupport() {
         <Heading fontSize='lg' fontWeight='medium' letterSpacing='0.05em' color='orange.600'>고객센터</Heading>
 
         <Text asChild fontSize='3xl' textAlign='center' fontWeight='semibold' color='gray.400'>
-          <a href={COMPANY_PHONE_HREF} onClick={() => void trackNaverAdConversion('call')}>{COMPANY_PHONE_NUMBER}</a>
+          <a href={COMPANY_PHONE_HREF} onClick={() => { countLead('call'); void trackNaverAdConversion('call'); }}>{COMPANY_PHONE_NUMBER}</a>
         </Text>
 
         <Text fontSize='xs' textAlign='center' fontWeight='medium' color='gray.400'>평일 10:00 - 17:00 <br />(공휴일, 주말 제외)</Text>
@@ -41,6 +42,7 @@ export default function FooterSupport() {
         >
           <a
             href={COMPANY_KAKAO_ADD_FRIEND_URL}
+            onClick={() => trackKakaoClick()}
             target='_blank'
             rel='noopener noreferrer'
             aria-label='하나솔루션 카카오톡 채널 추가 (새 창)'
@@ -64,7 +66,7 @@ export default function FooterSupport() {
             borderColor: 'gray.200',
           }}
           transition='all 0.3s ease-in-out'
-          onClick={() => window.open(COMPANY_KAKAO_CHAT_URL, '_blank', 'noopener,noreferrer')}
+          onClick={() => { trackKakaoClick(); window.open(COMPANY_KAKAO_CHAT_URL, '_blank', 'noopener,noreferrer'); }}
         >
           <LucideMessageCircle size={14} />
           <Text fontSize='sm' fontWeight='semibold'>채널톡</Text>

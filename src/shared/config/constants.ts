@@ -26,6 +26,9 @@ export const NAVER_AD_SITE_ID = import.meta.env.VITE_NAVER_AD_SITE_ID as string 
 // 네이버 검색광고 유입 기준 도메인(wcs.inflow 인자, 최상위 도메인)
 export const NAVER_AD_SITE_DOMAIN = "solutionhana.co.kr";
 
+// 문의 건수 집계 주소(건수·유입경로 분류만 보낸다. 이름·연락처는 보내지 않는다). 비어 있으면 집계하지 않는다.
+export const LEAD_COUNTER_URL = import.meta.env.VITE_LEAD_COUNTER_URL as string || "https://hana-lead.pages.dev/api/hit";
+
 // 팩스번호
 export const COMPANY_FAX_NUMBER = import.meta.env.VITE_COMPANY_FAX_NUMBER as string || "0504-427-5924";
 
