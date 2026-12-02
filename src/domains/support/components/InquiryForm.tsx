@@ -6,6 +6,7 @@ import type { Inquiry } from '@/types/common';
 
 import { useMinSubmitTime } from '@/shared/hooks/useMinSubmitTime';
 import { isValidPhoneNumber, formatPhoneNumberInput } from '@/shared/utils/validation';
+import { countLead } from '@/shared/utils/leadCounter';
 import { trackNaverAdConversion } from '@/shared/utils/naverAd';
 
 import { useSendInquiry } from '@/domains/support/hooks/useInquiry';
@@ -67,6 +68,8 @@ export default function InquiryForm() {
     if (isSuccess) {
       // 네이버 검색광고 전환(신청완료): 접수가 실제로 성공한 때에만 보낸다. 입력한 이름·연락처는 보내지 않는다.
       void trackNaverAdConversion('lead');
+      // 문의 건수 집계: 건수와 유입경로 분류만 보낸다. 이름·연락처·주소·문의 내용은 보내지 않는다.
+      countLead('lead', values.visitRoute);
       alert('견적 문의가 접수되었습니다.');
     }
     // 폼 초기화
