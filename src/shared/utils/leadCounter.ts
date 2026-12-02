@@ -1,4 +1,5 @@
-import { LEAD_COUNTER_URL } from '@/shared/config/constants';
+import { COMPANY_KAKAO_CHANNEL_URL, LEAD_COUNTER_URL } from '@/shared/config/constants';
+import { trackNaverAdConversion } from '@/shared/utils/naverAd';
 
 /**
  * 문의 건수 집계 (우리 집계 주소로 '건수·유입경로 분류'만 보낸다)
@@ -9,7 +10,7 @@ import { LEAD_COUNTER_URL } from '@/shared/config/constants';
  * - 실패해도 화면 동작에는 영향을 주지 않는다.
  */
 
-export type LeadCountType = 'lead' | 'call';
+export type LeadCountType = 'lead' | 'call' | 'kakao';
 
 type InflowSource =
   | 'naver_ad' | 'naver_search' | 'naver_blog' | 'naver_etc'
@@ -80,7 +81,15 @@ function safePath(pathname: string) {
   return /^\/[A-Za-z0-9/_-]{0,59}$/.test(pathname) ? pathname : '/';
 }
 
-function readInflow(): { src: InflowSource; path: string } | null {
+// 광고 캠페인 표시: 영문·숫자·-_ 로만 된 꼬리표만 남긴다(한글 검색어는 버린다)
+function campaign(search: string) {
+  const params = new URLSearchParams(search);
+  const value = params.get('utm_campaign') ?? params.get('n_ad_group') ?? '';
+
+  return /^[A-Za-z0-9_-]{1,40}$/.test(value) ? value : '';
+}
+
+function readInflow(): { src: InflowSource; path: string; camp?: string } | null {
   try {
     const saved = window.sessionStorage.getItem(STORAGE_KEY);
     return saved ? JSON.parse(saved) : null;
@@ -97,6 +106,7 @@ export function rememberInflow() {
   const inflow = {
     src: classify(window.location.search, document.referrer),
     path: safePath(window.location.pathname),
+    camp: campaign(window.location.search),
   };
 
   try {
@@ -106,16 +116,18 @@ export function rememberInflow() {
   }
 }
 
-// 문의 접수 성공·전화 버튼 누름을 한 건으로 센다
+// 문의 접수 성공·전화 버튼 누름·카톡 버튼 누름을 각각 따로 한 건씩 센다
 export function countLead(type: LeadCountType, visitRoute?: string) {
   if (!isEnabled()) return;
 
-  const inflow = readInflow() ?? { src: 'direct' as InflowSource, path: '/' };
+  const inflow = readInflow() ?? { src: 'direct' as InflowSource, path: '/', camp: '' };
   const body = JSON.stringify({
     t: type,
     src: inflow.src,
     route: type === 'lead' ? VISIT_ROUTE_CODE[visitRoute ?? ''] ?? '' : '',
     path: inflow.path,
+    page: safePath(window.location.pathname),
+    camp: inflow.camp ?? '',
   });
 
   try {
@@ -130,4 +142,15 @@ export function countLead(type: LeadCountType, visitRoute?: string) {
   } catch {
     // 집계 실패는 무시한다
   }
+}
+
+// 카카오톡 상담·채널 링크를 누르면 카톡 버튼 누름으로 세고, 네이버 검색광고 전환(문의/상담하기)도 보낸다
+export function trackKakaoClick() {
+  countLead('kakao');
+  void trackNaverAdConversion('inquiry');
+}
+
+// 주소가 카카오톡 채널 링크일 때만 센다(유튜브·블로그 같은 다른 소셜 링크는 세지 않는다)
+export function trackIfKakao(url: string) {
+  if (url.startsWith(COMPANY_KAKAO_CHANNEL_URL.replace(/\/$/, ''))) trackKakaoClick();
 }

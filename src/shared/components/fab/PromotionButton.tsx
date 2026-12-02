@@ -3,7 +3,7 @@ import { LucidePlus } from 'lucide-react';
 import { Flex, Image, Collapsible, Link, Box, Text } from '@chakra-ui/react';
 
 import { COMPANY_PHONE_HREF, PROMOTION_NAV_LINKS } from '@/shared/config/constants';
-import { countLead } from '@/shared/utils/leadCounter';
+import { countLead, trackIfKakao } from '@/shared/utils/leadCounter';
 import { trackNaverAdConversion } from '@/shared/utils/naverAd';
 
 export function PromotionButton() {
@@ -54,7 +54,7 @@ export function PromotionButton() {
               backgroundColor="transparent"
               transition="all 0.3s ease"
               _hover={{ transform: "scale(1.2)" }}
-              onClick={() => window.open(link.url, '_blank', 'noopener,noreferrer')}
+              onClick={() => { trackIfKakao(link.url); window.open(link.url, '_blank', 'noopener,noreferrer'); }}
             >
               <Image src={link.image} alt={link.name} width={12} height={12} objectFit="contain" />
             </Link>
