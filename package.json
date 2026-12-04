@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node scripts/prerender.mjs",
+    "build": "tsc && vite build && node scripts/prerender.mjs && node scripts/rss.mjs",
     "lint": "eslint src --report-unused-disable-directives",
     "preview": "vite preview",
     "prerender": "node scripts/prerender.mjs",
