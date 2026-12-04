@@ -29,7 +29,8 @@ export interface PageSeo {
 }
 
 export const DEFAULT_SEO: PageSeo = {
-  title: '(주)하나솔루션 - 태양광 에너지 솔루션',
+  // 검색어 '하나솔루션'과 그대로 맞도록 첫 화면 제목은 상호(괄호 없는 이름)로 시작한다
+  title: '하나솔루션 - 태양광 에너지 솔루션 | (주)하나솔루션',
   description: '(주)하나솔루션은 공장·축사 지붕과 토지에 태양광 발전소를 설계·시공·유지보수하는 태양광 전문기업입니다. 발전사업 RPS, 자가용 PPA, RE100, 리파워링을 함께 다룹니다.',
 };
 
@@ -175,6 +176,8 @@ const SOCIAL_PROFILE_URLS = [
 ].filter((url) => url.startsWith('http'));
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const SITE_NAME = '하나솔루션';
 
 // 검색엔진·생성형 AI가 회사 엔티티를 식별하는 기준 노드
 export function buildOrganizationJsonLd() {
@@ -182,9 +185,10 @@ export function buildOrganizationJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': ORGANIZATION_ID,
-    name: COMPANY_NAME,
+    // 검색엔진이 사이트·회사 이름으로 쓰는 값: 사람들이 검색하는 '하나솔루션'을 대표 이름으로, 표기 변형은 alternateName 으로 둔다
+    name: SITE_NAME,
     legalName: '주식회사 하나솔루션',
-    alternateName: ['(주)하나솔루션', '하나솔루션'],
+    alternateName: ['(주)하나솔루션', COMPANY_NAME, '하나솔루션 태양광'],
     url: SITE_URL,
     logo: `${SITE_URL}/favicon-512.png`,
     image: OG_IMAGE_URL,
@@ -199,6 +203,20 @@ export function buildOrganizationJsonLd() {
       jobTitle: '대표',
     },
     sameAs: SOCIAL_PROFILE_URLS,
+  };
+}
+
+// 검색 결과에 표시되는 사이트 이름의 기준 노드(첫 화면에만 싣는다)
+export function buildWebSiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    name: SITE_NAME,
+    alternateName: ['(주)하나솔루션', '하나솔루션 태양광'],
+    url: SITE_URL,
+    inLanguage: 'ko-KR',
+    publisher: { '@id': ORGANIZATION_ID },
   };
 }
 
@@ -423,6 +441,10 @@ export function buildNoticeArticleJsonLd(notice: {
 
 export function resolveJsonLd(pathname: string) {
   const nodes: object[] = [buildOrganizationJsonLd()];
+
+  if (pathname === '/') {
+    nodes.push(buildWebSiteJsonLd());
+  }
 
   if (pathname === '/about/location') {
     nodes.push(buildLocalBusinessJsonLd());
