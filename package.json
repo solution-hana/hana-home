@@ -1,14 +1,14 @@
 {
   "name": "solar",
   "private": true,
-  "version": "1.6.19",
+  "version": "1.6.20",
   "type": "module",
   "engines": {
     "node": "22.x"
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node scripts/prerender.mjs",
+    "build": "tsc && vite build && node scripts/prerender.mjs && node scripts/rss.mjs",
     "lint": "eslint src --report-unused-disable-directives",
     "preview": "vite preview",
     "prerender": "node scripts/prerender.mjs",
