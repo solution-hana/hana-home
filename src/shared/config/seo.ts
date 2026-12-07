@@ -411,6 +411,38 @@ function buildServiceJsonLd(pathname: string) {
   };
 }
 
+const COLLECTION_PATHS = [
+  '/portfolio/ppa',
+  '/portfolio/rps',
+  '/portfolio/residential',
+  '/portfolio/electrical-work',
+];
+
+// 시공사례 목록 쪽을 CollectionPage 노드로 만든다
+function buildCollectionPageJsonLd(pathname: string) {
+  const path = pathname.replace(/\/+$/, '');
+
+  if (!COLLECTION_PATHS.includes(path)) {
+    return undefined;
+  }
+
+  const { title, description } = PAGE_SEO[path];
+  const url = `${SITE_URL}${path}`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${url}#collectionpage`,
+    name: title.split(' | ')[0],
+    description,
+    url,
+    inLanguage: 'ko-KR',
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': ORGANIZATION_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+  };
+}
+
 // 공지사항 상세는 DB에서 불러온 글로 Article 노드를 만든다
 export function buildNoticeArticleJsonLd(notice: {
   id: number | string;
@@ -470,6 +502,12 @@ export function resolveJsonLd(pathname: string) {
 
   if (service) {
     nodes.push(service);
+  }
+
+  const collectionPage = buildCollectionPageJsonLd(pathname);
+
+  if (collectionPage) {
+    nodes.push(collectionPage);
   }
 
   const newsArticle = buildNewsArticleJsonLd(pathname);

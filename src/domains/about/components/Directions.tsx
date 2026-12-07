@@ -1,6 +1,7 @@
 import { Box, Flex, Heading, Text } from '@chakra-ui/react';
 
 import Map from '@/shared/components/map';
+import PageIntro from '@/shared/components/common/PageIntro';
 
 export function Directions() {
   return (
@@ -52,6 +53,8 @@ export function Directions() {
           (서울 지사) 서울특별시 금천구 가산디지털1로 1, 더루벤스밸리 1407호
         </Text>
       </Box>
+
+      <PageIntro path="/about/location" />
     </Flex>
   );
 }
