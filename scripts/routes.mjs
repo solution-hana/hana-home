@@ -80,7 +80,7 @@ export const SITEMAP_EXCLUDE = ['/googlec6f6252f97816075'];
 
 // 글이 아닌 일반 페이지의 sitemap lastmod. 일반 페이지 내용을 바꾼 날에 고쳐 적는다.
 // (적지 않으면 플러그인이 모든 주소에 빌드 시각을 찍어 lastmod 가 전부 같아진다)
-export const STATIC_LASTMOD = '2026-11-19';
+export const STATIC_LASTMOD = '2026-12-07';
 
 // 태양광 정보·뉴스 글의 slug 별 게시일(publishedAt)을 설정 파일에서 읽는다
 function readPublishedDates(file) {

@@ -11,6 +11,8 @@ import {
   Image,
 } from "@chakra-ui/react";
 
+import PageIntro from '@/shared/components/common/PageIntro';
+
 import awardsImage_01 from '@/assets/images/promotion/promotion_img_01.jpg';
 import awardsImage_02 from '@/assets/images/promotion/promotion_img_02.jpg';
 import awardsImage_03 from '@/assets/images/promotion/promotion_img_03.jpg';
@@ -229,6 +231,8 @@ export default function SocialContribution() {
           <Box w={100} h={0.5} bg="orange.500" boxShadow="0 0 10px rgba(252, 143, 0, 0.93)" />
         </Box>
       </Box>
+
+      <PageIntro path="/promotion/social-contribution" />
 
       {/* Footer CTA */}
       <Box

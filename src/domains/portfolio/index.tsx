@@ -4,6 +4,8 @@ import { useResponsive } from '@/shared/hooks/useResponsive';
 
 import { SubNavbarDesktop, SubNavbarMobile } from '@/shared/components/sub/SubNavbar';
 
+import PageIntro from '@/shared/components/common/PageIntro';
+
 import PortfolioContents from './components/PortfolioContents';
 import PortfolioElectrical from './components/PortfolioElectrical';
 
@@ -54,6 +56,7 @@ export default function Portfolio(props: PortfolioProps) {
         {type === 'rps' && <PortfolioContents isDesktop={isDesktop} type={type} />}
         {type === 'residential' && <PortfolioContents isDesktop={isDesktop} type={type} />}
         {type === 'electrical-work' && <PortfolioElectrical />}
+        <PageIntro path={`/portfolio/${type}`} />
       </Flex> 
     
       {type !== 'electrical-work' && (
