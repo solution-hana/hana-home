@@ -78,7 +78,8 @@ export const CONTENT_ROUTES = [
 
 // sitemap 에 넣지 않을 경로. 빌드 산출물의 html 은 자동 수집되므로,
 // public/ 에 둔 구글 소유확인 파일이 확장자 없는 주소(404)로 들어가지 않게 뺀다.
-export const SITEMAP_EXCLUDE = ['/googlec6f6252f97816075'];
+// '/call' 은 블로그 글의 전화 줄에서 넘어오는 전화 연결 화면이라 검색에 내지 않는다.
+export const SITEMAP_EXCLUDE = ['/googlec6f6252f97816075', '/call'];
 
 // 글이 아닌 일반 페이지의 sitemap lastmod. 일반 페이지 내용을 바꾼 날에 고쳐 적는다.
 // (적지 않으면 플러그인이 모든 주소에 빌드 시각을 찍어 lastmod 가 전부 같아진다)
