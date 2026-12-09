@@ -17,6 +17,13 @@
     return 'other';
   }
 
+  // 시험으로 눌러 볼 때는 주소에 t=test 를 붙인다. 실제 누름과 섞이지 않게 표시를 따로 보낸다.
+  function camp() {
+    var t = '';
+    try { t = new URLSearchParams(window.location.search).get('t') || ''; } catch (e) { t = ''; }
+    return t === 'test' ? 'call_link_test' : 'call_link';
+  }
+
   var counted = false;
   function count() {
     if (counted) return;
@@ -26,7 +33,7 @@
     try {
       fetch(COUNTER, {
         method: 'POST',
-        body: JSON.stringify({ t: 'call', src: source(), route: '', path: '/call', page: '/call', camp: 'call_link' }),
+        body: JSON.stringify({ t: 'call', src: source(), route: '', path: '/call', page: '/call', camp: camp() }),
         headers: { 'Content-Type': 'text/plain' },
         keepalive: true,
         credentials: 'omit',

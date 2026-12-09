@@ -6,6 +6,7 @@ import Header from '@/shared/components/header';
 import Footer from '@/shared/components/footer';
 import SubHero from '@/shared/components/sub/SubHero';
 import FloatingActionButton from '@/shared/components/fab';
+import { MOBILE_CONTACT_BAR_SPACE } from '@/shared/components/fab/MobileContactBar';
 
 import { useSeo } from '@/shared/hooks/useSeo';
 import { rememberInflow } from '@/shared/utils/leadCounter';
@@ -40,6 +41,10 @@ export default function PageLayout({ children, showSubHero = true }: PageLayoutP
         {children}
       </Box>
       <Footer />
+      {/* 휴대폰 하단 상담 버튼 줄이 바닥글을 가리지 않게 그 높이만큼 비워 둔다(문의 화면에는 버튼 줄이 없다) */}
+      {!location.pathname.startsWith('/support/inquiry') && (
+        <Box display={{ base: 'block', md: 'none' }} height={MOBILE_CONTACT_BAR_SPACE} backgroundColor="gray.900" aria-hidden="true" />
+      )}
       <FloatingActionButton />
     </Flex>
   );
