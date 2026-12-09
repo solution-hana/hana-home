@@ -25,7 +25,7 @@ const itemStyle = {
 } as const;
 
 /**
- * 휴대폰 전용 하단 고정 상담 버튼 줄: 전화 · 카톡 상담 · 간단 문의
+ * 휴대폰 전용 하단 고정 상담 버튼 줄: 전화 · 카톡 상담 · 문의 남기기
  * - 전화·카톡 누름 집계와 네이버 광고 전환 신호는 기존 버튼과 같은 함수를 쓴다(문의 접수는 문의 화면에서 센다).
  * - 문의 화면에서는 입력을 가리지 않도록 보이지 않는다. PC 화면(md 이상)에서도 보이지 않는다.
  */
@@ -74,7 +74,7 @@ export function MobileContactBar() {
       <Flex asChild {...itemStyle} color="white" backgroundColor="blue.700">
         <RouterLink to={INQUIRY_PATH}>
           <PencilLine width={18} height={18} strokeWidth={2.5} aria-hidden="true" />
-          <Text as="span">간단 문의</Text>
+          <Text as="span">문의 남기기</Text>
         </RouterLink>
       </Flex>
     </Flex>
