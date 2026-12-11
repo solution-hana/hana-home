@@ -7,6 +7,12 @@
 
 ## [Unreleased]
 
+## [1.6.28] - 2026-12-11
+
+### Changed
+
+- sitemap priority·changefreq를 경로별로 지정(메인 1.0·글 목록 0.8·일반 0.7·글 상세 0.6, 메인·목록 weekly 그 외 monthly)
+
 ## [1.6.27] - 2026-12-11
 
 ### Added
