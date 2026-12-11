@@ -146,6 +146,34 @@ export function buildLastmod(notices = []) {
   return lastmod;
 }
 
+const LIST_ROUTES = ['/promotion/column', '/promotion/news', '/support/notice'];
+const isArticle = (route) =>
+  LIST_ROUTES.some((base) => route.startsWith(`${base}/`));
+
+/**
+ * sitemap priority 를 경로별로 만든다.
+ * - 메인: 1.0 / 글 목록: 0.8 / 글·공지 상세: 0.6 / 그 외 일반 페이지: 0.7
+ * (모든 주소가 1.0 이면 검색엔진이 우선순위 신호로 쓰지 못한다)
+ */
+export function buildPriority(notices = []) {
+  const priority = { '*': 0.7, '/': 1.0 };
+  for (const base of LIST_ROUTES) priority[base] = 0.8;
+  for (const route of [...CONTENT_ROUTES, ...notices.map((n) => n.route)]) {
+    if (isArticle(route)) priority[route] = 0.6;
+  }
+  return priority;
+}
+
+/**
+ * sitemap changefreq 를 경로별로 만든다.
+ * - 메인·글 목록: weekly(주 3회 새 글) / 글·공지 상세·일반 페이지: monthly
+ */
+export function buildChangefreq() {
+  const changefreq = { '*': 'monthly', '/': 'weekly' };
+  for (const base of LIST_ROUTES) changefreq[base] = 'weekly';
+  return changefreq;
+}
+
 // 색인 대상은 아니지만 직접 접근 시 404가 되면 안 되는 경로
 export const UNLISTED_ROUTES = ['/preparation'];
 
