@@ -24,6 +24,21 @@
       "source": "/support",
       "destination": "/support/faq",
       "permanent": true
+    },
+    {
+      "source": "/promotion/column/finance-support-factory-vs-building-solar",
+      "destination": "/promotion/column",
+      "permanent": false
+    },
+    {
+      "source": "/promotion/news/renewable-energy-finance-2026-deadline-december",
+      "destination": "/promotion/news",
+      "permanent": false
+    },
+    {
+      "source": "/promotion/news/renewable-finance-support-q4-rate-2026",
+      "destination": "/promotion/news",
+      "permanent": false
     }
   ],
   "rewrites": [
