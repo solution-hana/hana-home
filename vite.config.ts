@@ -4,7 +4,7 @@ import sitemap from 'vite-plugin-sitemap'
 
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 
-import { CONTENT_ROUTES, SITEMAP_EXCLUDE, buildLastmod, fetchNotices } from './scripts/routes.mjs'
+import { CONTENT_ROUTES, SITEMAP_EXCLUDE, buildChangefreq, buildLastmod, buildPriority, fetchNotices } from './scripts/routes.mjs'
 
 const HOSTNAME = 'https://www.solutionhana.co.kr'
 
@@ -30,6 +30,9 @@ export default defineConfig(async ({ command, mode }) => {
         exclude: SITEMAP_EXCLUDE,
         // 모든 주소에 빌드 시각이 찍히지 않도록 경로별 수정일을 준다
         lastmod: buildLastmod(notices),
+        // 메인 1.0·목록 0.8·일반 0.7·글 0.6 으로 나눠 우선순위 신호를 준다
+        priority: buildPriority(notices),
+        changefreq: buildChangefreq(),
         robots: [
           {
             userAgent: '*',
