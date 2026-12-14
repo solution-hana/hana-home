@@ -4,6 +4,7 @@ import FooterAbout from './FooterAbout';
 import FooterSocial from './FooterSocial';
 import FooterSupport from './FooterSupport';
 import FooterCompany from './FooterCompany';
+import FooterSiteMap from './FooterSiteMap';
 import FooterCopyRight from './FooterCopyRight';
 
 export default function Footer() {
@@ -44,6 +45,16 @@ export default function Footer() {
         </Grid>
       </Box>
 
+      {/* separator */}
+      <Box
+        maxW='1280px'
+        mx='auto'
+        px={{ base: '24px', md: '40px' }}
+      >
+        <Separator borderColor='gray.500' />
+      </Box>
+      {/* 전체 메뉴 링크 */}
+      <FooterSiteMap />
       {/* separator */}
       <Box
         maxW='1280px'
