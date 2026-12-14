@@ -3,6 +3,7 @@ import { Box } from '@chakra-ui/react';
 import { IntroCert } from './IntroCert';
 import { IntroValue } from './IntroValue';
 import { IntroHeader } from './IntroHeader';
+import { IntroSummary } from './IntroSummary';
 import { IntroVision } from './IntroVision';
 import { IntroGreetings } from './IntroGreetings';
 
@@ -21,6 +22,9 @@ export function Intro(props: IntroProps) {
     >
       {/* 최상단 */}
       <IntroHeader isDesktop={isDesktop} />
+
+      {/* 무엇을 하는 회사인지 요약 */}
+      <IntroSummary />
 
       {/* 인사말 */}
       <IntroGreetings />

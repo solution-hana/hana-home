@@ -179,6 +179,31 @@ const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const SITE_NAME = '하나솔루션';
 
+// 회사소개 쪽 요약 문단과 같은 내용으로 맞춘다
+const ORGANIZATION_DESCRIPTION = '(주)하나솔루션은 공장·축사·창고 지붕과 토지에 태양광 발전소를 설계·시공하는 태양광 전문기업입니다. 전국에서 시공하며 사업성 검토와 설계부터 인허가, 시공, 사용전검사까지 맡아 진행합니다.';
+
+const ORGANIZATION_TOPICS = [
+  '공장 지붕 태양광',
+  '축사 지붕 태양광',
+  '창고 지붕 태양광',
+  '토지 태양광 발전소',
+  '태양광 발전사업 RPS',
+  '자가용 PPA',
+  'RE100',
+  '태양광 리파워링',
+];
+
+// 사업 소개 쪽 경로(계산 도구인 예상 수익 계산기는 서비스 소개가 아니라서 뺀다)
+const SERVICE_PATHS = [
+  '/business/solar-home',
+  '/business/solar-parking',
+  '/business/ppa',
+  '/business/rps',
+  '/business/re100',
+  '/business/re-powering',
+  '/business/solar-cleaning',
+];
+
 // 검색엔진·생성형 AI가 회사 엔티티를 식별하는 기준 노드
 export function buildOrganizationJsonLd() {
   return {
@@ -203,6 +228,23 @@ export function buildOrganizationJsonLd() {
       jobTitle: '대표',
     },
     sameAs: SOCIAL_PROFILE_URLS,
+    description: ORGANIZATION_DESCRIPTION,
+    areaServed: { '@type': 'Country', name: '대한민국' },
+    knowsAbout: ORGANIZATION_TOPICS,
+    // 사업 소개 쪽과 같은 목록을 서비스 목록으로 싣는다
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: '태양광 서비스',
+      itemListElement: SERVICE_PATHS.map((path) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          '@id': `${SITE_URL}${path}#service`,
+          name: PAGE_SEO[path].title.split(' | ')[0],
+          url: `${SITE_URL}${path}`,
+        },
+      })),
+    },
   };
 }
 
@@ -374,17 +416,6 @@ function buildColumnFaqJsonLd(pathname: string) {
     })),
   };
 }
-
-// 계산 도구인 예상 수익 계산기는 서비스 소개가 아니라서 뺀다
-const SERVICE_PATHS = [
-  '/business/solar-home',
-  '/business/solar-parking',
-  '/business/ppa',
-  '/business/rps',
-  '/business/re100',
-  '/business/re-powering',
-  '/business/solar-cleaning',
-];
 
 // 사업 소개 쪽을 Service 노드로 만든다
 function buildServiceJsonLd(pathname: string) {
