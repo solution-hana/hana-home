@@ -10,8 +10,18 @@ import { NAVER_AD_SITE_DOMAIN, NAVER_AD_SITE_ID } from '@/shared/config/constant
 
 const SCRIPT_URL = 'https://wcs.naver.net/wcslog.js';
 
-// 전환 유형 코드(가이드의 type). 전화하기=call, 문의/상담하기=inquiry, 신청완료=lead
+// 우리 쪽 전환 이름. 전화 누르기=call, 카카오톡 상담 누르기=inquiry, 문의 폼 접수=lead
 export type NaverAdConversionType = 'call' | 'inquiry' | 'lead';
+
+// 네이버로 보내는 유형 코드.
+// 가이드 표에서 call·inquiry 는 '광고보고서 제공 X' 라 보내도 보고서 전환수에 잡히지 않는다(lead 는 O).
+// 그래서 전화·카카오톡은 보고서에 나오는 사용자정의 코드(custom001~010)로 보낸다.
+//   custom001 = 전화 누르기, custom002 = 카카오톡 상담 누르기
+const NAVER_TYPE_CODE: Record<NaverAdConversionType, string> = {
+  call: 'custom001',
+  inquiry: 'custom002',
+  lead: 'lead',
+};
 
 declare global {
   interface Window {
@@ -73,5 +83,5 @@ export async function trackNaverAdConversion(type: NaverAdConversionType) {
 
   window.wcs_add = window.wcs_add ?? {};
   window.wcs_add.wa = NAVER_AD_SITE_ID;
-  window.wcs.trans({ type });
+  window.wcs.trans({ type: NAVER_TYPE_CODE[type] });
 }
