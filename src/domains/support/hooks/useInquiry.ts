@@ -18,6 +18,10 @@ const escapeHtml = (value: string) => {
 }
 
 const createInquiryFrom = (inquiry: Inquiry) => {
+  const title = inquiry.quick ? '간단 문의' : '견적 문의';
+  const name = inquiry.quick ? '(간단 문의 — 이름은 상담 때 확인)' : escapeHtml(inquiry.name);
+  const addressLabel = inquiry.quick ? '지역' : '주소';
+
   return `
     <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f4f4f4; padding: 40px 0;">
       <tr>
@@ -27,8 +31,8 @@ const createInquiryFrom = (inquiry: Inquiry) => {
             <!-- 헤더 -->
             <tr>
               <td style="background-color:rgb(207, 111, 0); padding: 32px 40px;">
-                <h1 style="margin: 0; color: #ffffff; font-size: 22px; font-weight: 700; letter-spacing: -0.5px;">📋 견적 문의</h1>
-                <p style="margin: 6px 0 0; color: #a0a0b8; font-size: 13px;">새로운 견적 문의가 접수되었습니다.</p>
+                <h1 style="margin: 0; color: #ffffff; font-size: 22px; font-weight: 700; letter-spacing: -0.5px;">📋 ${title}</h1>
+                <p style="margin: 6px 0 0; color: #a0a0b8; font-size: 13px;">새로운 ${title}가 접수되었습니다.</p>
               </td>
             </tr>
 
@@ -50,7 +54,7 @@ const createInquiryFrom = (inquiry: Inquiry) => {
                       <table width="100%" cellpadding="0" cellspacing="0">
                         <tr>
                           <td width="100" style="color: #888; font-size: 13px;">이름</td>
-                          <td style="color: #1a1a1a; font-size: 14px; font-weight: 600;">${escapeHtml(inquiry.name)}</td>
+                          <td style="color: #1a1a1a; font-size: 14px; font-weight: 600;">${name}</td>
                         </tr>
                       </table>
                     </td>
@@ -73,7 +77,7 @@ const createInquiryFrom = (inquiry: Inquiry) => {
                     <td style="padding: 14px 0; border-bottom: 1px solid #f0f0f0;">
                       <table width="100%" cellpadding="0" cellspacing="0">
                         <tr>
-                          <td width="100" style="color: #888; font-size: 13px;">주소</td>
+                          <td width="100" style="color: #888; font-size: 13px;">${addressLabel}</td>
                           <td style="color: #1a1a1a; font-size: 14px; font-weight: 600;">${escapeHtml(inquiry.address)}</td>
                         </tr>
                       </table>
@@ -122,7 +126,7 @@ export const useSendInquiry = () => {
         method: 'POST',
         body: JSON.stringify({
           // 이메일 제목
-          subject: '새로운 견적 문의가 접수되었습니다.',
+          subject: inquiry.quick ? '새로운 간단 문의가 접수되었습니다.' : '새로운 견적 문의가 접수되었습니다.',
           // 이메일 내용
           html,
         }),
