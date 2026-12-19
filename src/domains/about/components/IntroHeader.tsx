@@ -37,6 +37,7 @@ export function IntroHeader(props: IntroHeaderProps) {
         objectFit="cover"
         borderRightRadius="xl"
         src={intro_img_header} 
+        alt="하나솔루션 회사 소개"
         width={isDesktop ? '90%' : '80%'}
         height={isDesktop ? '360px' : '240px'}
       />

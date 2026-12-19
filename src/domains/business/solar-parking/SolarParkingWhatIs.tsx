@@ -20,6 +20,7 @@ export default function SolarParkingWhatIs() {
             >
               <Image
                 src={PARKING_LOT_IMG}
+                alt="주차장 태양광"
                 width="100%"
                 height="100%"
                 objectFit="cover"

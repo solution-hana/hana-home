@@ -87,6 +87,7 @@ export function IntroVision(props: IntroVisionProps) {
             borderLeftRadius="xl"
             opacity={isView ? 1 : 0}
             src={intro_img_vision} 
+            alt="하나솔루션 비전"
             height={isDesktop ? '480px' : '360px'}
           />
         </Box>

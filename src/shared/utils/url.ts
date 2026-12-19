@@ -40,6 +40,29 @@ export function toCssUrl(value: string | null | undefined): string | undefined {
   return url ? `url("${url.replace(/"/g, '%22')}")` : undefined;
 }
 
+const OWN_HOSTS = ['solutionhana.co.kr', 'www.solutionhana.co.kr'];
+
+/**
+ * 검사를 통과한 주소 가운데 우리 사이트 주소는 사이트 안 경로('/...')로 바꿉니다.
+ * 관리자 화면에 www 없는 주소나 http 주소로 적어도 넘김(301·308) 없이 같은 창에서 열립니다.
+ */
+export function toSiteUrl(value: string | null | undefined): string | undefined {
+  const url = toSafeUrl(value);
+
+  if (!url || url.startsWith('/')) {
+    return url;
+  }
+
+  const parsed = new URL(url);
+
+  if (!OWN_HOSTS.includes(parsed.hostname.toLowerCase())) {
+    return url;
+  }
+
+  // 경로가 '//'로 시작하면 다른 사이트로 해석되므로 한 번 더 검사하고, 걸리면 원래 주소를 그대로 쓴다
+  return toSafeUrl(`${parsed.pathname}${parsed.search}${parsed.hash}`) ?? url;
+}
+
 /** 주소가 다른 사이트(http·https)인지 여부 */
 export function isExternalUrl(url: string) {
   return /^https?:\/\//i.test(url);

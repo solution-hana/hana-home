@@ -1,3 +1,5 @@
+import type { MouseEvent } from "react";
+
 import { Box, Collapsible, Container, Link, VStack } from "@chakra-ui/react";
 
 export type HeaderMenu = {
@@ -11,7 +13,8 @@ interface HeaderMobileProps {
   scrolled: boolean;
   activeMenu: string | null;
   headerMenu: HeaderMenu[];
-  handleExternalLink: (path: string) => void;
+  hrefOf: (path: string) => string;
+  handleLinkClick: (e: MouseEvent, path: string) => void;
 }
 
 export default function HeaderMobile({
@@ -19,7 +22,8 @@ export default function HeaderMobile({
   scrolled,
   activeMenu,
   headerMenu,
-  handleExternalLink,
+  hrefOf,
+  handleLinkClick,
 }: HeaderMobileProps) {
   return (
     <Collapsible.Root open={open}>
@@ -46,7 +50,8 @@ export default function HeaderMobile({
               {headerMenu.map((menu) => (
                 <Box key={menu.name}>
                   <Link
-                    onClick={() => handleExternalLink(menu.path)}
+                    href={hrefOf(menu.path)}
+                    onClick={(e) => handleLinkClick(e, menu.path)}
                     display="block"
                     py={3}
                     px={2}
@@ -63,7 +68,8 @@ export default function HeaderMobile({
                     {menu.childMenu.map((child) => (
                       <Link
                         key={child.name}
-                        onClick={() => handleExternalLink(child.path)}
+                        href={hrefOf(child.path)}
+                    onClick={(e) => handleLinkClick(e, child.path)}
                         display="block"
                         py={2}
                         fontSize="14px"

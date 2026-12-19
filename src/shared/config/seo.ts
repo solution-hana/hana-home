@@ -1,5 +1,6 @@
 import {
   FAQ_ITEMS,
+  HEADER_MENU,
   COMPANY_NAME,
   COMPANY_EMAIL,
   COMPANY_ADDRESS,
@@ -43,7 +44,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/about/location': {
     title: '오시는 길 | (주)하나솔루션',
-    description: `(주)하나솔루션 본사 위치와 찾아오시는 길 안내. 주소 ${COMPANY_ADDRESS}, 대표번호 ${COMPANY_PHONE_NUMBER}.`,
+    description: `(주)하나솔루션 찾아오시는 길과 방문 상담 안내. 방문 전 대표번호 ${COMPANY_PHONE_NUMBER}로 먼저 연락해 주세요.`,
   },
 
   '/business/solar-home': {
@@ -262,21 +263,6 @@ export function buildWebSiteJsonLd() {
   };
 }
 
-export function buildLocalBusinessJsonLd() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    '@id': `${SITE_URL}/about/location#localbusiness`,
-    name: COMPANY_NAME,
-    url: `${SITE_URL}/about/location`,
-    image: OG_IMAGE_URL,
-    email: COMPANY_EMAIL,
-    telephone: COMPANY_PHONE_NUMBER,
-    address: POSTAL_ADDRESS,
-    parentOrganization: { '@id': ORGANIZATION_ID },
-  };
-}
-
 export function buildFaqJsonLd() {
   return {
     '@context': 'https://schema.org',
@@ -310,6 +296,7 @@ function buildColumnArticleJsonLd(pathname: string) {
     headline: column.title,
     description: column.description,
     datePublished: column.publishedAt,
+    dateModified: column.modifiedAt ?? column.publishedAt,
     url,
     mainEntityOfPage: url,
     image: OG_IMAGE_URL,
@@ -474,6 +461,50 @@ function buildCollectionPageJsonLd(pathname: string) {
   };
 }
 
+// 홈 > 상위 메뉴 > 현재 쪽(> 글 제목) 경로를 BreadcrumbList 로 만든다. 메뉴에 없는 쪽은 만들지 않는다
+function buildBreadcrumbJsonLd(pathname: string) {
+  const path = pathname.replace(/\/+$/, '');
+  const parent = HEADER_MENU.find((menu) => path === menu.path || path.startsWith(`${menu.path}/`));
+
+  if (!parent) {
+    return undefined;
+  }
+
+  const child = parent.childMenu.find((item) => path === item.path || path.startsWith(`${item.path}/`));
+
+  if (!child) {
+    return undefined;
+  }
+
+  const trail = [
+    { name: '홈', url: `${SITE_URL}/` },
+    { name: parent.name, url: `${SITE_URL}${parent.path}` },
+    { name: child.name, url: `${SITE_URL}${child.path}` },
+  ];
+
+  if (path !== child.path) {
+    const slug = path.slice(child.path.length + 1);
+    const title = findColumn(slug)?.title ?? findNews(slug)?.title;
+
+    // 제목을 모르는 하위 쪽(공지사항 상세 등)은 목록 쪽까지만 적는다
+    if (title && !slug.includes('/')) {
+      trail.push({ name: title, url: `${SITE_URL}${path}` });
+    }
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    '@id': `${SITE_URL}${path}#breadcrumb`,
+    itemListElement: trail.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
 // 공지사항 상세는 DB에서 불러온 글로 Article 노드를 만든다
 export function buildNoticeArticleJsonLd(notice: {
   id: number | string;
@@ -509,9 +540,8 @@ export function resolveJsonLd(pathname: string) {
     nodes.push(buildWebSiteJsonLd());
   }
 
-  if (pathname === '/about/location') {
-    nodes.push(buildLocalBusinessJsonLd());
-  }
+  // 오시는 길 쪽은 서울 지사를 안내하므로 본사 주소로 된 LocalBusiness 를 따로 넣지 않는다.
+  // 본사 주소는 모든 쪽의 Organization 에만 둔다(지사는 구조화 데이터에 넣지 않음).
 
   if (pathname === '/support/faq') {
     nodes.push(buildFaqJsonLd());
@@ -545,6 +575,12 @@ export function resolveJsonLd(pathname: string) {
 
   if (newsArticle) {
     nodes.push(newsArticle);
+  }
+
+  const breadcrumb = buildBreadcrumbJsonLd(pathname);
+
+  if (breadcrumb) {
+    nodes.push(breadcrumb);
   }
 
   return nodes;
