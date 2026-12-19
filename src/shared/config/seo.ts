@@ -295,6 +295,7 @@ function buildColumnArticleJsonLd(pathname: string) {
     headline: column.title,
     description: column.description,
     datePublished: column.publishedAt,
+    dateModified: column.modifiedAt ?? column.publishedAt,
     url,
     mainEntityOfPage: url,
     image: OG_IMAGE_URL,

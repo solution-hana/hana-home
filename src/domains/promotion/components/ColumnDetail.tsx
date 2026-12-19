@@ -24,6 +24,8 @@ export default function ColumnDetail(props: ColumnDetailProps) {
     return <Navigate to="/promotion/column" replace />;
   }
 
+  const modifiedAt = column.modifiedAt && column.modifiedAt !== column.publishedAt ? column.modifiedAt : undefined;
+
   return (
     <Flex
       as="article"
@@ -50,8 +52,13 @@ export default function ColumnDetail(props: ColumnDetailProps) {
         >
           {column.title}
         </Heading>
-        <Text asChild fontSize="sm" color="gray.500">
-          <time dateTime={column.publishedAt}>{formatDateToKorean(column.publishedAt)}</time>
+        <Text fontSize="sm" color="gray.500">
+          (주)하나솔루션 · 게시 <time dateTime={column.publishedAt}>{formatDateToKorean(column.publishedAt)}</time>
+          {modifiedAt && (
+            <>
+              {' '}· 최종 수정 <time dateTime={modifiedAt}>{formatDateToKorean(modifiedAt)}</time>
+            </>
+          )}
         </Text>
       </Box>
 
