@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import type { MouseEvent } from "react";
 import { LogOutIcon, LucideMenu, LucideX, SettingsIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -69,6 +70,17 @@ export default function Header() {
     }
   };
 
+  // 검색·AI 수집기가 따라갈 수 있게 메뉴를 실제 <a href>로 낸다. 화면 이동은 지금처럼 새로 고침 없이 한다.
+  const hrefOf = (path: string) =>
+    path.startsWith("www.") ? `https://${path}` : path;
+
+  const handleLinkClick = (e: MouseEvent, path: string) => {
+    // 새 탭으로 열기(Ctrl·Cmd·Shift 누름, 가운데 버튼)는 브라우저에 맡긴다
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    handleExternalLink(path);
+  };
+
   const currentMenu = HEADER_MENU.find((m) => m.name === activeMenu);
   const megaOpen = !!activeMenu;
 
@@ -94,10 +106,10 @@ export default function Header() {
             transition="height 0.35s ease"
           >
             {/* 로고 */}
-            <Link onClick={() => handleExternalLink('/')} _hover={{ textDecoration: "none" }} outline="none">
+            <Link href="/" aria-label="하나솔루션 홈" onClick={(e) => handleLinkClick(e, '/')} _hover={{ textDecoration: "none" }} outline="none">
               <HStack>
                 <Flex>
-                  <Image src={logo} alt="logo" width={12} height={12} objectFit="contain" />
+                  <Image src={logo} alt="하나솔루션 로고" width={12} height={12} htmlWidth={48} htmlHeight={48} objectFit="contain" />
                 </Flex>
                 <VStack
                   ml={1}
@@ -132,10 +144,9 @@ export default function Header() {
               display={isDesktop ? "flex" : "none"}
             >
               {HEADER_MENU.map((menu) => (
-                <Box
+                <Link
                   px={8}
                   h="full"
-                  as={Link}
                   display="flex"
                   fontSize="16px"
                   key={menu.name}
@@ -148,8 +159,9 @@ export default function Header() {
                   fontFamily="NanumSquareNeo"
                   _hover={{ color: "orange.600" }}
                   transition="color 0.3s ease-in-out"
+                  href={hrefOf(menu.path)}
                   onMouseEnter={() => handleEnter(menu.name)}
-                  onClick={() => handleExternalLink(menu.path)}
+                  onClick={(e) => handleLinkClick(e, menu.path)}
                   color={
                     scrolled ? "gray.700" : activeMenu ? "gray.700" : activeMenu === menu.name ? "orange.600" : "white"
                   }
@@ -169,7 +181,7 @@ export default function Header() {
                     transformOrigin="left"
                     transition="transform 0.3s cubic-bezier(0.4,0,0.2,1)"
                   />
-                </Box>
+                </Link>
               ))}
               
               {/* 로그아웃 버튼 */}
@@ -235,7 +247,8 @@ export default function Header() {
           currentMenu={currentMenu ?? null}
           onMegaEnter={handleMegaEnter}
           onMegaLeave={handleLeave}
-          handleExternalLink={handleExternalLink}
+          hrefOf={hrefOf}
+          handleLinkClick={handleLinkClick}
         />
       </Box>
 
@@ -245,7 +258,8 @@ export default function Header() {
         scrolled={scrolled}
         activeMenu={activeMenu}
         headerMenu={HEADER_MENU}
-        handleExternalLink={handleExternalLink}
+        hrefOf={hrefOf}
+        handleLinkClick={handleLinkClick}
       />
 
       {/* backdrop */}
