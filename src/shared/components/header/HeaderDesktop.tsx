@@ -1,3 +1,5 @@
+import type { MouseEvent } from "react";
+
 import { Box, Container, Flex, Link, Text } from "@chakra-ui/react";
 
 export type HeaderMenu = {
@@ -11,7 +13,8 @@ interface HeaderDesktopProps {
   currentMenu: HeaderMenu | null;
   onMegaEnter: () => void;
   onMegaLeave: () => void;
-  handleExternalLink: (path: string) => void;
+  hrefOf: (path: string) => string;
+  handleLinkClick: (e: MouseEvent, path: string) => void;
 }
 
 export default function HeaderDesktop({
@@ -19,7 +22,8 @@ export default function HeaderDesktop({
   currentMenu,
   onMegaEnter,
   onMegaLeave,
-  handleExternalLink,
+  hrefOf,
+  handleLinkClick,
 }: HeaderDesktopProps) {
   return (
     <Box
@@ -74,7 +78,8 @@ export default function HeaderDesktop({
               {currentMenu.childMenu.map((child) => (
                 <Link
                   key={child.name}
-                  onClick={() => handleExternalLink(child.path)}
+                  href={hrefOf(child.path)}
+                    onClick={(e) => handleLinkClick(e, child.path)}
                   display="flex"
                   alignItems="center"
                   w={{ base: "50%", md: "33%", lg: "20%" }}
