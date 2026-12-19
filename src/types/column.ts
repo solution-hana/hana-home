@@ -20,6 +20,8 @@ export interface Column {
   summary: string;
   description: string;
   publishedAt: string;
+  /** 글을 실제로 고친 날(YYYY-MM-DD). 고친 적이 없으면 비운다 */
+  modifiedAt?: string;
   /** 본문 맨 위 '짧은 답' 문단 */
   answer: ColumnInline[];
   blocks: ColumnBlock[];
