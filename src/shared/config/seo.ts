@@ -1,5 +1,6 @@
 import {
   FAQ_ITEMS,
+  HEADER_MENU,
   COMPANY_NAME,
   COMPANY_EMAIL,
   COMPANY_ADDRESS,
@@ -459,6 +460,50 @@ function buildCollectionPageJsonLd(pathname: string) {
   };
 }
 
+// 홈 > 상위 메뉴 > 현재 쪽(> 글 제목) 경로를 BreadcrumbList 로 만든다. 메뉴에 없는 쪽은 만들지 않는다
+function buildBreadcrumbJsonLd(pathname: string) {
+  const path = pathname.replace(/\/+$/, '');
+  const parent = HEADER_MENU.find((menu) => path === menu.path || path.startsWith(`${menu.path}/`));
+
+  if (!parent) {
+    return undefined;
+  }
+
+  const child = parent.childMenu.find((item) => path === item.path || path.startsWith(`${item.path}/`));
+
+  if (!child) {
+    return undefined;
+  }
+
+  const trail = [
+    { name: '홈', url: `${SITE_URL}/` },
+    { name: parent.name, url: `${SITE_URL}${parent.path}` },
+    { name: child.name, url: `${SITE_URL}${child.path}` },
+  ];
+
+  if (path !== child.path) {
+    const slug = path.slice(child.path.length + 1);
+    const title = findColumn(slug)?.title ?? findNews(slug)?.title;
+
+    // 제목을 모르는 하위 쪽(공지사항 상세 등)은 목록 쪽까지만 적는다
+    if (title && !slug.includes('/')) {
+      trail.push({ name: title, url: `${SITE_URL}${path}` });
+    }
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    '@id': `${SITE_URL}${path}#breadcrumb`,
+    itemListElement: trail.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
 // 공지사항 상세는 DB에서 불러온 글로 Article 노드를 만든다
 export function buildNoticeArticleJsonLd(notice: {
   id: number | string;
@@ -529,6 +574,12 @@ export function resolveJsonLd(pathname: string) {
 
   if (newsArticle) {
     nodes.push(newsArticle);
+  }
+
+  const breadcrumb = buildBreadcrumbJsonLd(pathname);
+
+  if (breadcrumb) {
+    nodes.push(breadcrumb);
   }
 
   return nodes;
