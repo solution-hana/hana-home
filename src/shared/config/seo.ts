@@ -43,7 +43,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/about/location': {
     title: '오시는 길 | (주)하나솔루션',
-    description: `(주)하나솔루션 본사 위치와 찾아오시는 길 안내. 주소 ${COMPANY_ADDRESS}, 대표번호 ${COMPANY_PHONE_NUMBER}.`,
+    description: `(주)하나솔루션 찾아오시는 길과 방문 상담 안내. 방문 전 대표번호 ${COMPANY_PHONE_NUMBER}로 먼저 연락해 주세요.`,
   },
 
   '/business/solar-home': {
@@ -259,21 +259,6 @@ export function buildWebSiteJsonLd() {
     url: SITE_URL,
     inLanguage: 'ko-KR',
     publisher: { '@id': ORGANIZATION_ID },
-  };
-}
-
-export function buildLocalBusinessJsonLd() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    '@id': `${SITE_URL}/about/location#localbusiness`,
-    name: COMPANY_NAME,
-    url: `${SITE_URL}/about/location`,
-    image: OG_IMAGE_URL,
-    email: COMPANY_EMAIL,
-    telephone: COMPANY_PHONE_NUMBER,
-    address: POSTAL_ADDRESS,
-    parentOrganization: { '@id': ORGANIZATION_ID },
   };
 }
 
@@ -509,9 +494,8 @@ export function resolveJsonLd(pathname: string) {
     nodes.push(buildWebSiteJsonLd());
   }
 
-  if (pathname === '/about/location') {
-    nodes.push(buildLocalBusinessJsonLd());
-  }
+  // 오시는 길 쪽은 서울 지사를 안내하므로 본사 주소로 된 LocalBusiness 를 따로 넣지 않는다.
+  // 본사 주소는 모든 쪽의 Organization 에만 둔다(지사는 구조화 데이터에 넣지 않음).
 
   if (pathname === '/support/faq') {
     nodes.push(buildFaqJsonLd());
