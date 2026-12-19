@@ -41,6 +41,7 @@ function CoreValueBox(props: {
           height={200} 
           objectFit="contain" 
           src={image} 
+          alt={`${title} 아이콘`}
         />
         <Text 
           color="gray.800" 

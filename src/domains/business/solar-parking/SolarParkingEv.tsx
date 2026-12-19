@@ -106,6 +106,7 @@ export default function SolarParkingEv() {
             >
               <Image
                 src={ev_img}
+                alt="주차장 태양광과 전기차 충전"
                 width="100%"
                 height="100%"
                 objectFit="cover"
