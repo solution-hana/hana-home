@@ -60,6 +60,8 @@ import elecImg_14_4 from '@/assets/images/elec/elec-14-4.jpg';
 const ELECTRICAL_WORK_ITEMS = [
   {
     id: 1,
+    // 사진 대체 글(alt)용 공사 종류. 지역·기관 이름은 넣지 않는다
+    kind: '관정 전기공사(내부 전등 부착)',
     isVisible: true,
     title: '공음면 칠암리 중형관정 전기공사 (내부 전등 부착공사)',
     images: [
@@ -83,6 +85,8 @@ const ELECTRICAL_WORK_ITEMS = [
   },
   {
     id: 2,
+    // 사진 대체 글(alt)용 공사 종류. 지역·기관 이름은 넣지 않는다
+    kind: '전통시장 노후전선 정비공사',
     isVisible: true,
     title: '고창전통시장 노후전선 정비사업',
     images: [
@@ -106,6 +110,8 @@ const ELECTRICAL_WORK_ITEMS = [
   },
   {
     id: 3,
+    // 사진 대체 글(alt)용 공사 종류. 지역·기관 이름은 넣지 않는다
+    kind: '주택재개발 정비사업 전기공사',
     isVisible: true,
     title: '재정비 촉진구역 주택재개발 정비사업',
     images: [
@@ -129,6 +135,8 @@ const ELECTRICAL_WORK_ITEMS = [
   },
   {
     id: 4,
+    // 사진 대체 글(alt)용 공사 종류. 지역·기관 이름은 넣지 않는다
+    kind: '관광지 조성사업 전기공사',
     isVisible: true,
     title: '열린관광지 조성사업 전기공사',
     images: [
@@ -152,6 +160,8 @@ const ELECTRICAL_WORK_ITEMS = [
   },
   {
     id: 5,
+    // 사진 대체 글(alt)용 공사 종류. 지역·기관 이름은 넣지 않는다
+    kind: '게이트볼장 전기공사',
     isVisible: true,
     title: '고창군청 삼원 게이트볼장',
     images: [
@@ -175,6 +185,8 @@ const ELECTRICAL_WORK_ITEMS = [
   },
   {
     id: 6,
+    // 사진 대체 글(alt)용 공사 종류. 지역·기관 이름은 넣지 않는다
+    kind: '학교 특별교실 리모델링 전기공사',
     isVisible: true,
     title: '고창북중 특별교실 리모델링 전기공사',
     images: [
@@ -198,6 +210,8 @@ const ELECTRICAL_WORK_ITEMS = [
   },
   {
     id: 7,
+    // 사진 대체 글(alt)용 공사 종류. 지역·기관 이름은 넣지 않는다
+    kind: '학교 천장 교체 전기공사',
     isVisible: true,
     title: '고창북중 천장 교체 전기공사',
     images: [
@@ -221,6 +235,8 @@ const ELECTRICAL_WORK_ITEMS = [
   },
   {
     id: 8,
+    // 사진 대체 글(alt)용 공사 종류. 지역·기관 이름은 넣지 않는다
+    kind: '게이트볼장 전기공사',
     isVisible: true,
     title: '고창군청 부안 게이트볼장',
     images: [
@@ -244,6 +260,8 @@ const ELECTRICAL_WORK_ITEMS = [
   },
   {
     id: 9,
+    // 사진 대체 글(alt)용 공사 종류. 지역·기관 이름은 넣지 않는다
+    kind: '전등 교체 작업',
     isVisible: true,
     title: '저소득층 전등교체작업',
     images: [
@@ -267,6 +285,8 @@ const ELECTRICAL_WORK_ITEMS = [
   },
   {
     id: 10,
+    // 사진 대체 글(alt)용 공사 종류. 지역·기관 이름은 넣지 않는다
+    kind: '게이트볼장 전기공사',
     isVisible: true,
     title: '고창군청 해리 게이트볼장',
     images: [
@@ -290,6 +310,8 @@ const ELECTRICAL_WORK_ITEMS = [
   },
   {
     id: 11,
+    // 사진 대체 글(alt)용 공사 종류. 지역·기관 이름은 넣지 않는다
+    kind: '게이트볼장 전기공사',
     isVisible: true,
     title: '고창군청 아산 게이트볼장',
     images: [
@@ -313,6 +335,8 @@ const ELECTRICAL_WORK_ITEMS = [
   },
   {
     id: 12,
+    // 사진 대체 글(alt)용 공사 종류. 지역·기관 이름은 넣지 않는다
+    kind: '게이트볼장 전기공사',
     isVisible: true,
     title: '고창군청 성송 게이트볼장',
     images: [
@@ -336,6 +360,8 @@ const ELECTRICAL_WORK_ITEMS = [
   },
   {
     id: 13,
+    // 사진 대체 글(alt)용 공사 종류. 지역·기관 이름은 넣지 않는다
+    kind: '게이트볼장 전기공사',
     isVisible: true,
     title: '고창군청 무장 게이트볼장',
     images: [
@@ -359,6 +385,8 @@ const ELECTRICAL_WORK_ITEMS = [
   },
   {
     id: 14,
+    // 사진 대체 글(alt)용 공사 종류. 지역·기관 이름은 넣지 않는다
+    kind: '게이트볼장 전기공사',
     isVisible: true,
     title: '고창군청 대산 게이트볼장',
     images: [
@@ -439,7 +467,10 @@ export default function PortfolioElectrical() {
                   >
                     <Image
                       src={img.image}
-                      alt={img.description}
+                      alt={img.description || `${item.kind} 시공 사진 ${index + 1}`}
+                      htmlWidth={480}
+                      htmlHeight={360}
+                      loading="lazy"
                       width="100%"
                       height="100%"
                       objectFit="cover"
