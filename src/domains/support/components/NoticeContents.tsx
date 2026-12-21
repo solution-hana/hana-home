@@ -8,6 +8,7 @@ import { COLUMNS } from '@/shared/config/columns';
 
 import { formatDateToKorean } from '@/shared/utils/date';
 import { Impactor } from '@/shared/components/common/Impactor';
+import { PageGuide, PageGuideText } from '@/shared/components/common/PageGuide';
 
 import { useNotice } from '@/domains/support/hooks/useNotice';
 
@@ -157,6 +158,27 @@ export default function NoticeContents() {
           </Box>
         </Box>
       </Impactor>
+
+      <PageGuide title="공지사항 안내">
+        <PageGuideText>
+          이 쪽은 (주)하나솔루션이 알리는 공지를 모아 둔 곳입니다.
+          회사 소식과 함께 태양광 지원사업 일정, 제도 변경처럼 설치를 준비하는 분이 알아 두면 좋은 내용을 올립니다.
+          목록에서 제목을 누르면 전체 글을 볼 수 있고, 글마다 올린 날짜가 함께 적혀 있습니다.
+        </PageGuideText>
+        <PageGuideText>
+          지원사업과 제도는 해마다 공고 내용과 접수 기간이 달라집니다.
+          공지에 적힌 날짜를 먼저 확인하시고, 신청 전에는 해당 기관의 공고문 원문을 함께 보시기 바랍니다.
+        </PageGuideText>
+        <PageGuideText>
+          제도 설명이나 설치 전에 따져 볼 내용은{' '}
+          <RouterLink to="/promotion/column" style={{ textDecoration: 'underline' }}>태양광 정보</RouterLink>와{' '}
+          <RouterLink to="/promotion/news" style={{ textDecoration: 'underline' }}>태양광 뉴스</RouterLink>에,
+          자주 받는 질문은{' '}
+          <RouterLink to="/support/faq" style={{ textDecoration: 'underline' }}>FAQ</RouterLink>에 정리해 두었습니다.
+          우리 현장에 해당하는지 궁금하시면{' '}
+          <RouterLink to="/support/inquiry" style={{ textDecoration: 'underline' }}>견적문의</RouterLink>로 남겨 주세요.
+        </PageGuideText>
+      </PageGuide>
     </Flex>
   );
 }
