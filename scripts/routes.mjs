@@ -29,6 +29,7 @@ export const CONTENT_ROUTES = [
   '/promotion/social-contribution',
   // 태양광 정보 상세 경로는 src/shared/config/columns.ts 의 slug와 일치해야 한다
   '/promotion/column',
+  '/promotion/column/solar-fixed-price-bid-2026-round2-briefing-qa',
   '/promotion/column/sunlight-income-village-grid-priority-access-explained',
   '/promotion/column/solar-inverter-role-and-security-explained',
   '/promotion/column/grid-sunlight-income-village-explained',
@@ -67,6 +68,7 @@ export const CONTENT_ROUTES = [
   '/promotion/news',
   '/promotion/news/sunlight-income-village-residents-meeting-2026',
   '/promotion/news/renewable-energy-finance-2026-deadline-december',
+  '/promotion/news/renewable-finance-support-carryover-application-2026',
   '/promotion/news/sunchang-sunlight-income-village-site-meeting-2026',
   '/promotion/news/k-inverter-joint-venture-kepco-2026',
   '/promotion/news/electrical-technical-standards-agrivoltaic-ks-2026',
