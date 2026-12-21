@@ -14,6 +14,7 @@ import { useMonthlyRec } from '@/shared/hooks/useRec';
 import { formatManUnit } from '@/shared/utils/number';
 import { useAddressToLocation } from '@/shared/hooks/useMap';
 import { Impactor } from '@/shared/components/common/Impactor';
+import { PageGuide, PageGuideText } from '@/shared/components/common/PageGuide';
 
 const areaType = createListCollection({
   items: [
@@ -199,6 +200,29 @@ export default function ProfitCalculator() {
           <ProfitAnalysis values={values} />
         </Impactor>
       </Grid>
+
+      <PageGuide title="이 계산기가 계산하는 방법">
+        <PageGuideText>
+          이 쪽은 태양광 발전소를 지었을 때 전기를 팔아 생기는 수익을 미리 어림해 보는 곳입니다.
+          설치 주소와 사업지 유형(토지·건물), 설치 용량(kW)을 넣으면 월 평균 수익금과 연 평균 수익금, 수익률이 나옵니다.
+        </PageGuideText>
+        <PageGuideText>
+          계산 기준은 이렇습니다. 연 수익금은 하루 발전시간 3.6시간 × 설치 용량 × 365일 × 판매 단가로 구합니다.
+          판매 단가는 SMP(계통한계가격)에 REC(공급인증서) 단가와 REC 가중치를 곱한 값을 더한 것입니다.
+          수익률은 연 수익금을 공사비용(설치 용량 × kW당 110만 원)으로 나눈 값입니다.
+          하루 발전시간과 공사비용은 계산을 위해 넣어 둔 가정값입니다.
+        </PageGuideText>
+        <PageGuideText>
+          SMP와 REC 단가는 한국전력거래소가 공개하는 계통한계가격과 REC 현물시장 거래 자료(공공데이터포털 제공)의 최근 값을 불러와 씁니다.
+          REC 가중치는 정부 고시 「신·재생에너지 공급의무화제도 및 연료 혼합의무화제도 관리·운영지침」에서 정하며,
+          계산기는 사업지 유형과 설치 용량에 따라 가중치를 다르게 넣습니다.
+        </PageGuideText>
+        <PageGuideText>
+          계산에 넣지 않은 것도 있습니다. 대출 이자, 유지관리비, 보험료, 세금, 한전 선로 비용, 모듈 효율 저하는 빠져 있습니다.
+          SMP와 REC 단가는 계속 바뀌고 현장마다 일조 조건과 공사비용이 달라서, 결과는 참고용 어림값이며 실제 수익과 다를 수 있습니다.
+          현장에 맞춘 계산은 견적문의로 주소를 남겨 주시면 검토해 안내합니다.
+        </PageGuideText>
+      </PageGuide>
     </Flex>
   );
 }
