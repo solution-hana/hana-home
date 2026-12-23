@@ -11,6 +11,8 @@ import {
 
 import type { LucideIcon } from 'lucide-react';
 
+import { REC_2027_TEXT, REC_BASIS_NOTE } from '@/shared/components/common/RecNotice2027';
+
 const ROWS: {
   criterion: string;
   ppa: { text: string; Icon: LucideIcon; color?: string };
@@ -29,12 +31,12 @@ const ROWS: {
   {
     criterion: '수익 구조',
     ppa: { text: '전기요금 절감 + 잉여전력 판매', Icon: BarChart2 },
-    rps: { text: 'SMP + REC 판매', Icon: CircleDollarSign },
+    rps: { text: 'SMP + REC 판매 *', Icon: CircleDollarSign },
   },
   {
     criterion: 'REC 가중치',
     ppa: { text: '적용 없음', Icon: XCircle },
-    rps: { text: 'REC 가중치 적용', Icon: CircleCheckBig },
+    rps: { text: 'REC 가중치 적용 *', Icon: CircleCheckBig },
   },
   {
     criterion: 'RE100 적용',
@@ -247,6 +249,10 @@ export default function CompareTable(props: CompareTableProps) {
           </Grid>
         );
       })}
+
+      <Text mt={4} fontSize={{ base: 'xs', md: 'sm' }} color="gray.600" fontFamily="pretendard" lineHeight="1.7" wordBreak="keep-all">
+        * {REC_BASIS_NOTE}입니다. {REC_2027_TEXT}
+      </Text>
     </Box>
   );
 }
