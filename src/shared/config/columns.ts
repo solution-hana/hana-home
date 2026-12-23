@@ -1969,7 +1969,7 @@ export const COLUMNS: Column[] = [
       },
       { type: 'note', text: '확인일 2026-11-11. 법령·공고·지자체 조건은 바뀔 수 있습니다.' },
     ],
-    closing: '(주)하나솔루션 — 태양광·전기공사 전문. 임대·직접 설치 방식 비교를 확인해 드립니다.',
+    closing: '(주)하나솔루션 — 태양광·전기공사 전문. 임대와 직접 설치를 비교해 드립니다.',
   },
   {
     slug: 'livestock-roof-by-animal-type',
