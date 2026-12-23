@@ -1,49 +1,55 @@
 /**
- * 한국 전화번호 포맷 검사
- * - 휴대폰: 010-1234-5678, 010-123-4567
- * - 지역번호: 02-123-4567, 031-123-4567 등
+ * 한국 전화번호 형식 검사 (하이픈이 들어간 모양 기준)
+ * - 휴대폰·지역번호·인터넷전화: 0XX-국번(3~4자리)-뒤 4자리
+ * - 서울: 02-국번(3~4자리)-뒤 4자리
+ * - 안심번호 등 앞자리가 네 자리인 번호: 050X-국번(3~4자리)-뒤 4자리
+ * - 대표번호: 15XX·16XX·18XX-뒤 4자리
  */
 const PHONE_REGEX =
-  /^(01[0-9]-[0-9]{3,4}-[0-9]{4}|0[2-9][0-9]?-[0-9]{3,4}-[0-9]{4})$/;
+  /^(02-[0-9]{3,4}-[0-9]{4}|0[13-9][0-9]-[0-9]{3,4}-[0-9]{4}|050[0-9]-[0-9]{3,4}-[0-9]{4}|1[568][0-9]{2}-[0-9]{4})$/;
 
 export function isValidPhoneNumber(phone: string): boolean {
   if (!phone?.trim()) return false;
   return PHONE_REGEX.test(phone.trim());
 }
 
+// 앞자리(지역번호·통신사 번호) 뒤의 숫자를 '국번-뒤 4자리'로 끊는다. 8자리가 되면 4-4, 그 전에는 3-나머지.
+function splitSubscriber(rest: string): string {
+  if (rest.length <= 3) return rest;
+  if (rest.length <= 7) return `${rest.slice(0, 3)}-${rest.slice(3)}`;
+  return `${rest.slice(0, 4)}-${rest.slice(4, 8)}`;
+}
+
 /**
- * 입력값에서 숫자만 추출한 뒤 전화번호 형식으로 하이픈 삽입
- * - 010-XXXX-XXXX / 010-XXX-XXXX
+ * 입력값에서 숫자만 뽑아 전화번호 모양으로 하이픈을 넣는다.
+ * 숫자만 보고 다시 만들기 때문에, 한 글자씩 입력하거나 지우는 도중에도 하이픈이 끝에 남지 않는다.
  * - 02-XXX-XXXX / 02-XXXX-XXXX
- * - 01X-XXX-XXXX, 0XX-XXX-XXXX
+ * - 0XX-XXX-XXXX / 0XX-XXXX-XXXX (휴대폰, 지역번호, 070 등)
+ * - 050X-XXX-XXXX / 050X-XXXX-XXXX
+ * - 15XX-XXXX, 16XX-XXXX, 18XX-XXXX (대표번호)
  */
 export function formatPhoneNumberInput(value: string): string {
   const digits = (value ?? '').replace(/\D/g, '');
   if (digits.length === 0) return '';
 
-  const len = digits.length;
+  // 대표번호: 4-4
+  if (/^1[568]/.test(digits)) {
+    const number = digits.slice(0, 8);
+    return number.length <= 4 ? number : `${number.slice(0, 4)}-${number.slice(4)}`;
+  }
 
-  if (digits.startsWith('010')) {
-    if (len <= 3) return digits;
-    if (len <= 7) return `010-${digits.slice(3)}`;
-    return `010-${digits.slice(3, 7)}-${digits.slice(7, 11)}`;
-  }
-  if (digits.startsWith('02')) {
-    if (len <= 2) return digits;
-    if (len <= 6) return `02-${digits.slice(2)}`;
-    return `02-${digits.slice(2, 6)}-${digits.slice(6, 10)}`;
-  }
-  if (digits.startsWith('01') && digits[2] !== '0') {
-    if (len <= 3) return digits;
-    if (len <= 7) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
-    return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7, 11)}`;
-  }
-  if (digits[0] === '0') {
-    if (len <= 3) return digits;
-    if (len <= 6) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
-    return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7, 11)}`;
-  }
-  return digits.slice(0, 11);
+  if (digits[0] !== '0') return digits.slice(0, 11);
+
+  let areaLength = 3;
+  if (digits.startsWith('02')) areaLength = 2;
+  else if (digits.startsWith('050')) areaLength = 4;
+
+  if (digits.length <= areaLength) return digits;
+
+  const area = digits.slice(0, areaLength);
+  const rest = digits.slice(areaLength, areaLength + 8);
+
+  return `${area}-${splitSubscriber(rest)}`;
 }
 
 /**

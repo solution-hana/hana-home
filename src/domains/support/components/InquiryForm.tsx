@@ -76,17 +76,16 @@ export default function InquiryForm() {
       // 문의 건수 집계: 건수와 유입경로 분류만 보낸다. 이름·연락처·주소·문의 내용은 보내지 않는다.
       countLead('lead', values.visitRoute);
       alert('견적 문의가 접수되었습니다.');
+      // 접수에 성공했을 때만 폼을 비운다
+      setValues(initialValues);
     }
-    // 폼 초기화
-    setValues(initialValues);
   }, [isSuccess]);
 
   useEffect(() => {
     if (isError) {
-      alert('견적 문의 접수에 실패했습니다.');
+      // 실패하면 다시 누를 수 있게 입력값은 그대로 둔다
+      alert('견적 문의 접수에 실패했습니다. 입력하신 내용은 그대로 두었으니 잠시 후 다시 시도해 주세요.');
     }
-    // 폼 초기화
-    setValues(initialValues);
   }, [isError]);
 
   const handleSubmit = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -100,7 +99,7 @@ export default function InquiryForm() {
     if (!values.phone?.trim()) {
       nextErrors.phone = '연락처를 입력해 주세요.';
     } else if (!isValidPhoneNumber(values.phone)) {
-      nextErrors.phone = '연락처 형식이 올바르지 않습니다. (예: 010-1234-5678)';
+      nextErrors.phone = '연락처 형식이 올바르지 않습니다. (예: 010-1234-5678, 집 전화·대표번호도 됩니다)';
     }
     if (!values.visitRoute?.trim()) {
       nextErrors.visitRoute = '유입경로를 선택해 주세요.';

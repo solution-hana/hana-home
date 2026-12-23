@@ -73,7 +73,7 @@ export default function QuickInquiryForm() {
 
     let message = '';
     if (!values.phone.trim()) message = '연락처를 입력해 주세요.';
-    else if (!isValidPhoneNumber(values.phone)) message = '연락처 형식이 올바르지 않습니다. (예: 010-1234-5678)';
+    else if (!isValidPhoneNumber(values.phone)) message = '연락처 형식이 올바르지 않습니다. (예: 010-1234-5678, 집 전화·대표번호도 됩니다)';
     else if (!values.region.trim()) message = '설치 지역(시·군)을 입력해 주세요.';
     else if (!values.place) message = '설치 장소를 선택해 주세요.';
     else if (!values.agreement) message = '개인정보 수집 및 이용에 동의해 주세요.';
@@ -185,6 +185,8 @@ export default function QuickInquiryForm() {
 
       <Flex alignItems="center" gap={2} flexWrap="wrap">
         <Checkbox.Root
+          minH="44px"
+          alignItems="center"
           colorPalette="orange"
           checked={values.agreement}
           onCheckedChange={(e) => update('agreement', !!e.checked)}
@@ -200,9 +202,10 @@ export default function QuickInquiryForm() {
           </Checkbox.Label>
         </Checkbox.Root>
         <Button
-          px={0}
+          px={2}
           py={0}
           size="sm"
+          minH="44px"
           type="button"
           fontWeight="400"
           color="gray.700"
