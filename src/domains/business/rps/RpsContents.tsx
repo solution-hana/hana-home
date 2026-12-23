@@ -4,6 +4,8 @@ import { Badge, Text, Box, VStack, HStack, Flex, Image, GridItem, Grid } from '@
 
 import rps_diagram from '@/assets/images/3d/수익구조_다이어그램.png'
 
+import { REC_BASIS_NOTE } from '@/shared/components/common/RecNotice2027';
+
 const revenueCards = [
   {
     title: 'SMP',
@@ -39,6 +41,10 @@ export default function RpsContents() {
         >
           RPS 제도란?
         </Badge>
+
+        <Text mb={4} fontSize={{ base: 'sm', md: 'md' }} fontWeight="700" color="gray.600" fontFamily="NanumSquareNeo">
+          ({REC_BASIS_NOTE})
+        </Text>
 
         <Text
           fontSize={{ base: 'lg', md: 'xl' }}
@@ -82,6 +88,10 @@ export default function RpsContents() {
           fontSize={{ base: "24px", md: "32px", lg: "48px" }}
         >
           SMP와 REC로 형성되는 발전 수익 구조
+        </Text>
+
+        <Text mb={4} fontSize={{ base: 'sm', md: 'md' }} fontWeight="700" color="gray.600" textAlign="center" fontFamily="NanumSquareNeo">
+          ({REC_BASIS_NOTE})
         </Text>
 
         <HStack

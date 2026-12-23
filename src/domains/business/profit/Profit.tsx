@@ -14,6 +14,7 @@ import { useMonthlyRec } from '@/shared/hooks/useRec';
 import { formatManUnit } from '@/shared/utils/number';
 import { useAddressToLocation } from '@/shared/hooks/useMap';
 import { Impactor } from '@/shared/components/common/Impactor';
+import RecNotice2027 from '@/shared/components/common/RecNotice2027';
 import { PageGuide, PageGuideText } from '@/shared/components/common/PageGuide';
 
 const areaType = createListCollection({
@@ -180,6 +181,8 @@ export default function ProfitCalculator() {
         </Box>
       </Impactor>
 
+      <RecNotice2027 />
+
       <Grid
         p={4}
         width="100%"
@@ -209,6 +212,7 @@ export default function ProfitCalculator() {
         <PageGuideText>
           계산 기준은 이렇습니다. 연 수익금은 하루 발전시간 3.6시간 × 설치 용량 × 365일 × 판매 단가로 구합니다.
           판매 단가는 SMP(계통한계가격)에 REC(공급인증서) 단가와 REC 가중치를 곱한 값을 더한 것입니다.
+          이 계산은 REC를 발급받는 발전소를 기준으로 한 것이어서, 2027년부터 새로 짓는 발전소에는 그대로 맞지 않습니다.
           수익률은 연 수익금을 공사비용(설치 용량 × kW당 110만 원)으로 나눈 값입니다.
           하루 발전시간과 공사비용은 계산을 위해 넣어 둔 가정값입니다.
         </PageGuideText>

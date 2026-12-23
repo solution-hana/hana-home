@@ -57,7 +57,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/business/ppa': {
     title: '자가용 PPA | (주)하나솔루션',
-    description: '자가소비형 PPA는 건물 지붕에 태양광 설비를 설치해 생산 전력을 사업장에서 우선 사용하고 잉여 전력을 판매하는 방식입니다. 초기 투자 부담 없이 전기요금을 절감할 수 있습니다.',
+    description: '자가소비형 PPA는 건물 지붕에 태양광 설비를 설치해 생산 전력을 사업장에서 우선 사용하고 잉여 전력을 판매하는 방식입니다. 발전사업과 무엇이 다른지 표로 비교합니다.',
   },
   '/business/rps': {
     title: '발전사업 RPS | (주)하나솔루션',

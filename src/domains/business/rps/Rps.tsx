@@ -5,6 +5,8 @@ import RpsExample from '@/domains/business/rps/RpsExample';
 import RpsContents from '@/domains/business/rps/RpsContents';
 import CompareTable from '@/domains/business/common/CompareTable';
 
+import RecNotice2027 from '@/shared/components/common/RecNotice2027';
+
 export default function Rps() {  
   return (
     <Box
@@ -21,7 +23,9 @@ export default function Rps() {
     >
       <RpsHeader />
 
-      <RpsContents /> 
+      <RecNotice2027 />
+
+      <RpsContents />
 
       <Stack gap={12} p={{ base: 4, md: 0 }}>
         <CompareTable type="rps" />
