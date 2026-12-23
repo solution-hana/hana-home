@@ -13,6 +13,7 @@ import { PageGuide, PageGuideText } from '@/shared/components/common/PageGuide';
 
 import { useSendInquiry } from '@/domains/support/hooks/useInquiry';
 
+import QuickInquiryForm from './QuickInquiryForm';
 import SimplePrivacyModal from './SimplePrivacyModal';
 
 const initialValues: Inquiry = {
@@ -55,6 +56,8 @@ const MIN_SUBMIT_SECONDS = 5;
 export default function InquiryForm() {
   const [values, setValues] = useState<Inquiry>(initialValues);
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
+  // 긴 양식은 '자세히 문의'를 눌렀을 때만 펼친다(기본은 간단 문의 3칸)
+  const [detailOpen, setDetailOpen] = useState(false);
   const { isAllowedToSubmit } = useMinSubmitTime(MIN_SUBMIT_SECONDS);
 
   // const isDirectDomain = !EMAIL_DOMAIN_PRESETS.includes(values.emailDomain);
@@ -175,9 +178,25 @@ export default function InquiryForm() {
           fontSize={{ base: 'sm', md: 'md' }}
           color="gray.600"
         >
-          아래 양식을 작성해 주시면 담당자가 검토 후 신속하게 연락드리겠습니다.
+          연락처와 지역, 설치 장소만 남겨 주시면 담당자가 연락드립니다.
         </Text>
       </Box>
+
+      <QuickInquiryForm />
+
+      <Button
+        type="button"
+        variant="plain"
+        fontSize="md"
+        fontWeight="600"
+        color="gray.700"
+        textDecoration="underline"
+        aria-expanded={detailOpen}
+        aria-controls="inquiryForm"
+        onClick={() => setDetailOpen((prev) => !prev)}
+      >
+        {detailOpen ? '자세히 문의 접기' : '자세히 문의 (주소·문의 내용까지 남기기)'}
+      </Button>
 
       <Box
         id="inquiryForm"
@@ -186,7 +205,7 @@ export default function InquiryForm() {
         as="form"
         width="100%"
         maxW={{ base: '100%', md: '960px' }}
-        display="flex"
+        display={detailOpen ? 'flex' : 'none'}
         boxShadow={{ base: 'none' }}
         borderRadius={{ base: 'none', md: 'xl' }}
         borderWidth="1px"
