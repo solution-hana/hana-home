@@ -9,7 +9,7 @@ import {
 } from '@chakra-ui/react';
 
 import { hidePopupForToday, isPopupHiddenForToday } from '@/shared/utils/storage';
-import { isExternalUrl, toCssUrl, toSafeUrl } from '@/shared/utils/url';
+import { isExternalUrl, toCssUrl, toSiteUrl } from '@/shared/utils/url';
 
 interface PopupProps {
   title: string;
@@ -49,8 +49,9 @@ function PopupPanel({
   onClose: () => void;
   onHideToday: () => void;
 }) {
-  // 관리자 화면에서 넣은 주소라도 http(s)·사이트 안 경로가 아니면 버튼을 그리지 않는다
-  const safeLink = toSafeUrl(link);
+  // 관리자 화면에서 넣은 주소라도 http(s)·사이트 안 경로가 아니면 버튼을 그리지 않는다.
+  // 우리 사이트 주소는 사이트 안 경로로 바꿔 같은 창에서 연다
+  const safeLink = toSiteUrl(link);
 
   return (
     <>

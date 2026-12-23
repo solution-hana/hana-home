@@ -65,8 +65,10 @@ export default function SubHero() {
         position='absolute'
       >
         {/* image */}
+        {/* 꾸밈용 배경 사진이라 alt 는 비운다. 쪽 제목은 아래 글자가 맡는다 */}
         <Image
           src={image}
+          alt=''
           width='100%'
           height='100%'
           objectFit='cover'

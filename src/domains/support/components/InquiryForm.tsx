@@ -8,6 +8,8 @@ import { useMinSubmitTime } from '@/shared/hooks/useMinSubmitTime';
 import { isValidPhoneNumber, formatPhoneNumberInput } from '@/shared/utils/validation';
 import { countLead } from '@/shared/utils/leadCounter';
 import { trackNaverAdConversion } from '@/shared/utils/naverAd';
+import { COMPANY_PHONE_NUMBER } from '@/shared/config/constants';
+import { PageGuide, PageGuideText } from '@/shared/components/common/PageGuide';
 
 import { useSendInquiry } from '@/domains/support/hooks/useInquiry';
 
@@ -520,6 +522,30 @@ export default function InquiryForm() {
           문의하기
         </Button>
       </Box>
+
+      <PageGuide title="견적문의는 이렇게 진행됩니다">
+        <PageGuideText>
+          이 쪽은 태양광 설치 상담과 견적을 신청하는 곳입니다.
+          주택·공장·창고·축사 지붕이나 토지에 태양광 설치를 검토하고 계시면 위 양식으로 접수해 주세요.
+        </PageGuideText>
+        <PageGuideText>
+          1. 양식 작성: 이름 또는 상호명, 연락처, 설치 희망 주소를 적고 개인정보 수집 및 이용에 동의한 뒤 문의하기를 누릅니다.
+        </PageGuideText>
+        <PageGuideText>
+          2. 검토: 담당자가 남겨 주신 주소와 문의 내용을 확인합니다.
+        </PageGuideText>
+        <PageGuideText>
+          3. 연락: 적어 주신 연락처로 담당자가 연락드려 상담을 이어 갑니다.
+        </PageGuideText>
+        <PageGuideText>
+          문의 내용 칸에 희망 상담일, 설치하려는 곳(지붕·토지), 생각하시는 설치 용량을 적어 주시면 검토에 참고합니다.
+          용량을 모르셔도 주소만 적어 주시면 됩니다.
+          전화 상담을 원하시면 대표번호 {COMPANY_PHONE_NUMBER}로 연락해 주세요.
+        </PageGuideText>
+        <PageGuideText>
+          적어 주신 개인정보의 수집 항목, 수집·이용 목적, 보유기간은 동의 칸 옆 '자세히보기'에서 확인하실 수 있습니다.
+        </PageGuideText>
+      </PageGuide>
     </Flex>
   );
 }
