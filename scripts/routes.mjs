@@ -29,6 +29,7 @@ export const CONTENT_ROUTES = [
   '/promotion/social-contribution',
   // 태양광 정보 상세 경로는 src/shared/config/columns.ts 의 slug와 일치해야 한다
   '/promotion/column',
+  '/promotion/column/rps-facility-confirmation-deadline',
   '/promotion/column/contract-market-2027-solar-bidding-rounds-transition',
   '/promotion/column/solar-fixed-price-bid-2026-round2-briefing-qa',
   '/promotion/column/sunlight-income-village-grid-priority-access-explained',
