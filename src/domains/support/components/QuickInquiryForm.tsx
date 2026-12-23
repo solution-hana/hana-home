@@ -185,6 +185,8 @@ export default function QuickInquiryForm() {
 
       <Flex alignItems="center" gap={2} flexWrap="wrap">
         <Checkbox.Root
+          minH="44px"
+          alignItems="center"
           colorPalette="orange"
           checked={values.agreement}
           onCheckedChange={(e) => update('agreement', !!e.checked)}
@@ -200,9 +202,10 @@ export default function QuickInquiryForm() {
           </Checkbox.Label>
         </Checkbox.Root>
         <Button
-          px={0}
+          px={2}
           py={0}
           size="sm"
+          minH="44px"
           type="button"
           fontWeight="400"
           color="gray.700"

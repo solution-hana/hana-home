@@ -4,6 +4,8 @@ import { Inquiry } from '@/types/common';
 
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '@/shared/config/constants';
 
+import { readInquiryResponse } from '@/domains/support/hooks/inquiryResponse';
+
 // 메일 본문에 들어가는 입력값 한 칸의 최대 길이
 const MAX_FIELD_LENGTH = 2000;
 
@@ -120,7 +122,7 @@ const createInquiryFrom = (inquiry: Inquiry) => {
 
 export const useSendInquiry = () => {
   return useMutation({
-    mutationFn: async (inquiry: Inquiry): Promise<any> => {
+    mutationFn: async (inquiry: Inquiry): Promise<unknown> => {
       const html = createInquiryFrom(inquiry);
       const response = await fetch(`${SUPABASE_URL}/functions/v1/send-mail/resend`, {
         method: 'POST',
@@ -135,7 +137,8 @@ export const useSendInquiry = () => {
           'apikey': SUPABASE_PUBLISHABLE_KEY,
         },
       });
-      return response.json();
+      // 4xx·5xx, 또는 200이어도 본문에 실패 표시가 있으면 오류로 던진다(성공 안내·전환 집계가 잘못 잡히지 않게)
+      return readInquiryResponse(response);
     }
   });
 }
