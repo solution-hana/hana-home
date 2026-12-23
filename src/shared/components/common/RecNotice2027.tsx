@@ -1,3 +1,5 @@
+import { Link as RouterLink } from 'react-router-dom';
+
 import { PageGuide, PageGuideText } from '@/shared/components/common/PageGuide';
 
 /**
@@ -21,11 +23,21 @@ export const REC_2027_TEXT =
 export const REC_2027_SOURCE =
   '근거: 「재생에너지 개발ㆍ이용ㆍ보급 촉진법」(법률 제21943호, 2027년 1월 1일 시행) 제12조의14, 부칙 제3조';
 
+// 설비확인 신청 기한을 설비 종류별로 정리한 칼럼(주소는 scripts/routes.mjs 와 같아야 한다)
+export const REC_2027_COLUMN_PATH = '/promotion/column/rps-facility-confirmation-deadline';
+
+export const REC_2027_COLUMN_LABEL = 'RPS 설비확인 신청 기한 자세히 보기';
+
 export default function RecNotice2027() {
   return (
     <PageGuide title={REC_2027_TITLE}>
       <PageGuideText>{REC_2027_TEXT}</PageGuideText>
       <PageGuideText>{REC_2027_SOURCE}</PageGuideText>
+      <PageGuideText>
+        <RouterLink to={REC_2027_COLUMN_PATH} style={{ textDecoration: 'underline', fontWeight: 600 }}>
+          {REC_2027_COLUMN_LABEL}
+        </RouterLink>
+      </PageGuideText>
     </PageGuide>
   );
 }
