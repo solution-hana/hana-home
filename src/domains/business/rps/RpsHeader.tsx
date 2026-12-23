@@ -3,6 +3,8 @@ import { useInView } from 'framer-motion';
 
 import { Box, Heading, Text } from '@chakra-ui/react';
 
+import { REC_BASIS_NOTE } from '@/shared/components/common/RecNotice2027';
+
 const rps_bg = "https://images.unsplash.com/photo-1545208942-e1c9c916524b?auto=format&fit=crop&w=1280&q=90";
 
 export default function RpsHeader() {
@@ -53,7 +55,7 @@ export default function RpsHeader() {
           display="block"
           fontSize={{ base: "3xl", md: "5xl", lg: "7xl" }}
         >
-          태양광 발전으로
+          태양광 발전사업,
         </Text>
         <Text 
           as="span" 
@@ -61,7 +63,7 @@ export default function RpsHeader() {
           display="block"
           fontSize={{ base: "4xl", md: "6xl", lg: "7xl" }} 
         >
-          안정적인 발전 수익
+          인허가부터 시공까지
         </Text>
       </Heading>
 
@@ -84,7 +86,10 @@ export default function RpsHeader() {
         <Text as="span" color="blue.600" fontWeight="700" textShadow="0 0 10px rgba(33, 150, 243, 0.5)">
           {" "}REC 거래{" "}
         </Text>
-        <br />를 통해 장기적인 발전 수익 창출
+        <br />로 이루어지는 수익 구조
+        <Text as="span" display="block" fontSize={{ base: "xs", md: "lg" }} fontWeight="600">
+          ({REC_BASIS_NOTE})
+        </Text>
       </Text>
     </Box>
   );
