@@ -2129,7 +2129,7 @@ export const COLUMNS: Column[] = [
       },
       { type: 'note', text: '확인일 2026-11-11. 법령·공고·지자체 조건은 바뀔 수 있습니다.' },
     ],
-    closing: '(주)하나솔루션 — 태양광·전기공사 전문. 농지 설치 가능 여부는 필지 정보로 1차 확인해 드립니다.',
+    closing: '(주)하나솔루션 — 태양광·전기공사 전문. 농지 설치 가능 여부는 필지 정보로 무료 1차 확인해 드립니다.',
   },
   {
     slug: 'net-metering-surplus-power-settlement',
