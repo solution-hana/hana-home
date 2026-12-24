@@ -5,11 +5,13 @@ import { Box, Button, Flex, Heading, Link, Stack, Table, Text } from '@chakra-ui
 
 import type { ColumnBlock, ColumnInline } from '@/types/column';
 
-import { findColumn } from '@/shared/config/columns';
+import { findColumn, getRelatedColumns } from '@/shared/config/columns';
 import { formatDateToKorean } from '@/shared/utils/date';
 import FooterSupport from '@/shared/components/footer/FooterSupport';
+import ColumnLinkList from '@/shared/components/common/ColumnLinkList';
 
 const BODY_FONT_SIZE = { base: '17px', md: '18px' };
+const RELATED_COLUMN_COUNT = 3;
 
 interface ColumnDetailProps {
   slug: string;
@@ -24,6 +26,7 @@ export default function ColumnDetail(props: ColumnDetailProps) {
     return <Navigate to="/promotion/column" replace />;
   }
 
+  const relatedColumns = getRelatedColumns(column.slug, RELATED_COLUMN_COUNT);
   const modifiedAt = column.modifiedAt && column.modifiedAt !== column.publishedAt ? column.modifiedAt : undefined;
 
   return (
@@ -109,6 +112,15 @@ export default function ColumnDetail(props: ColumnDetailProps) {
               </Box>
             ))}
           </Stack>
+        </Box>
+      )}
+
+      {relatedColumns.length > 0 && (
+        <Box as="section">
+          <Heading as="h2" fontSize={{ base: '18px', md: '20px' }} fontWeight="bold" color="gray.800" mb={3}>
+            함께 볼 글
+          </Heading>
+          <ColumnLinkList columns={relatedColumns} titleAs="h3" />
         </Box>
       )}
 
