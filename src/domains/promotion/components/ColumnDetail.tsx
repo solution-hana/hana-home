@@ -1,4 +1,4 @@
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, Navigate, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 
 import { Box, Button, Flex, Heading, Link, Stack, Table, Text } from '@chakra-ui/react';
@@ -163,11 +163,21 @@ function InlineText(props: { parts: ColumnInline[] }) {
 
   return (
     <>
-      {parts.map((part, index) =>
-        typeof part === 'string'
-          ? part
-          : <Text as="strong" key={index} fontWeight="bold" color="gray.800">{part.strong}</Text>,
-      )}
+      {parts.map((part, index) => {
+        if (typeof part === 'string') {
+          return part;
+        }
+
+        if ('link' in part) {
+          return (
+            <Link asChild key={index} color="blue.600" textDecoration="underline">
+              <RouterLink to={part.to}>{part.link}</RouterLink>
+            </Link>
+          );
+        }
+
+        return <Text as="strong" key={index} fontWeight="bold" color="gray.800">{part.strong}</Text>;
+      })}
     </>
   );
 }
@@ -287,7 +297,7 @@ function ColumnBlockView(props: { block: ColumnBlock }) {
                   Q. {item.question}
                 </Text>
                 <Text fontSize={BODY_FONT_SIZE} lineHeight="1.8" wordBreak="keep-all">
-                  A. {item.answer}
+                  A. {typeof item.answer === 'string' ? item.answer : <InlineText parts={item.answer} />}
                 </Text>
               </Box>
             ))}

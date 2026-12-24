@@ -355,9 +355,17 @@ function buildNewsArticleJsonLd(pathname: string) {
   };
 }
 
-// 본문 조각(굵은 글자 포함)을 구조화 데이터용 일반 글자로 바꾼다
+// 본문 조각(굵은 글자·링크 포함)을 구조화 데이터용 일반 글자로 바꾼다
 function inlineToText(inlines: ColumnInline[]) {
-  return inlines.map((inline) => (typeof inline === 'string' ? inline : inline.strong)).join('');
+  return inlines
+    .map((inline) => {
+      if (typeof inline === 'string') {
+        return inline;
+      }
+
+      return 'link' in inline ? inline.link : inline.strong;
+    })
+    .join('');
 }
 
 // 태양광 정보 상세의 질문과 답을 FAQPage 노드로 만든다.
@@ -381,7 +389,12 @@ function buildColumnFaqJsonLd(pathname: string) {
 
   column.blocks.forEach((block) => {
     if (block.type === 'faq') {
-      questions.push(...block.items);
+      questions.push(
+        ...block.items.map((item) => ({
+          question: item.question,
+          answer: typeof item.answer === 'string' ? item.answer : inlineToText(item.answer),
+        })),
+      );
     }
   });
 

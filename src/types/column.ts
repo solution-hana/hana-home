@@ -1,7 +1,7 @@
 import type { NewsSource } from '@/types/news';
 
-/** 본문 한 줄 안의 조각 — 문자열은 일반 글자, strong은 굵은 글자 */
-export type ColumnInline = string | { strong: string };
+/** 본문 한 줄 안의 조각 — 문자열은 일반 글자, strong은 굵은 글자, link는 사이트 안 다른 쪽으로 가는 링크(to는 /로 시작하는 경로) */
+export type ColumnInline = string | { strong: string } | { link: string; to: string };
 
 /** 태양광 정보 글 본문 블록 */
 export type ColumnBlock =
@@ -9,7 +9,7 @@ export type ColumnBlock =
   | { type: 'list'; ordered?: boolean; items: ColumnInline[][] }
   | { type: 'table'; headers: string[]; rows: string[][] }
   | { type: 'note'; text: string }
-  | { type: 'faq'; items: { question: string; answer: string }[] };
+  | { type: 'faq'; items: { question: string; answer: string | ColumnInline[] }[] };
 
 /** 태양광 정보 글 1편 */
 export interface Column {
