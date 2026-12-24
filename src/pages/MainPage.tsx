@@ -7,6 +7,7 @@ import Hero from '@/domains/home/hero';
 import Insight from '@/domains/home/insight';
 import Business from '@/domains/home/business';
 import Portfolio from '@/domains/home/portfolio';
+import LatestColumns from '@/domains/home/column';
 import { useActivePopups } from '@/shared/hooks/usePopup';
 
 export default function MainPage() {
@@ -22,6 +23,8 @@ export default function MainPage() {
       <Business />
       {/* portfolio section */}
       <Portfolio />
+      {/* latest columns section */}
+      <LatestColumns />
 
       {/* 팝업 — 좁은 화면에서는 wrap으로 세로 배치 */}
       {popups.length > 0 && (

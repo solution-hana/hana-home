@@ -2659,3 +2659,31 @@ export const COLUMNS: Column[] = [
 export function findColumn(slug: string | undefined) {
   return COLUMNS.find((column) => column.slug === slug);
 }
+
+/** 게시일이 늦은 글부터 count편. 게시일이 같으면 배열에 적힌 순서를 따른다 */
+export function getLatestColumns(count: number) {
+  return COLUMNS
+    .map((column, index) => ({ column, index }))
+    .sort((a, b) => b.column.publishedAt.localeCompare(a.column.publishedAt) || a.index - b.index)
+    .slice(0, count)
+    .map((entry) => entry.column);
+}
+
+/**
+ * 함께 볼 글 count편 — 같은 분류의 글을 먼저 고르고, 모자라면 목록에서 바로 뒤에 놓인 글로 채운다.
+ * 뒤에 놓인 글부터 고르는 까닭: 최신 글로만 채우면 몇 편에만 링크가 몰린다.
+ */
+export function getRelatedColumns(slug: string, count: number) {
+  const currentIndex = COLUMNS.findIndex((column) => column.slug === slug);
+
+  if (currentIndex < 0) {
+    return [];
+  }
+
+  const current = COLUMNS[currentIndex];
+  const others = [...COLUMNS.slice(currentIndex + 1), ...COLUMNS.slice(0, currentIndex)];
+  const sameCategory = others.filter((column) => column.category === current.category);
+  const rest = others.filter((column) => column.category !== current.category);
+
+  return [...sameCategory, ...rest].slice(0, count);
+}
