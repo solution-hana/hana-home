@@ -29,10 +29,10 @@ export default function ColumnLinkList(props: ColumnLinkListProps) {
             borderColor="gray.200"
             borderRadius="lg"
             bg="white"
-            outline="none"
             textDecoration="none"
             transition="all 0.3s ease-in-out"
             _hover={{ borderColor: 'orange.500', shadow: 'md', textDecoration: 'none' }}
+            _focusVisible={{ borderColor: 'orange.500', outline: '2px solid', outlineColor: 'orange.500', outlineOffset: '2px' }}
           >
             <RouterLink to={`/promotion/column/${column.slug}`}>
               <Text fontSize="sm" fontWeight="bold" color="orange.600" fontFamily="pretendard" mb={1}>
@@ -50,7 +50,7 @@ export default function ColumnLinkList(props: ColumnLinkListProps) {
               >
                 {column.title}
               </Heading>
-              <Text fontSize="sm" color="gray.500">
+              <Text fontSize="sm" color="gray.500" fontFamily="pretendard">
                 {formatDateToKorean(column.publishedAt)}
               </Text>
             </RouterLink>
