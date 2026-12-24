@@ -590,7 +590,6 @@ export const NEWS: NewsArticle[] = [
         ordered: true,
         items: [
           ['이번 자료는 예산 규모를 확정한 것이다. 2027년 융자 금리·한도·접수 일정은 이 자료에 나오지 않는다. 앞으로 공개되는 해당 사업의 공식 공고로 확인해야 한다.'],
-          ['2026년도 재생에너지 금융지원사업 접수는 12월 11일(금) 18시에 마감될 예정이라고 공단이 안내했다.'],
           ['공장·산단 지붕 태양광을 검토 중이라면 2027년 공고가 나오는 시점에 맞춰 지붕 상태와 계통 여건을 미리 확인해 두는 것이 좋다.'],
         ],
       },
@@ -604,11 +603,6 @@ export const NEWS: NewsArticle[] = [
         name: '기후에너지환경부 보도참고자료 「2027년도 기후에너지환경부 예산 및 기금 25조 1,986억 원 확정, 올해 대비 15.8% 증가」',
         url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792068',
         publishedAt: '2026-12-03',
-      },
-      {
-        name: '한국에너지공단 신·재생에너지센터 공지 「2026년도 재생에너지 금융지원사업 접수 마감 안내」',
-        url: 'https://www.knrec.or.kr/biz/pds/notice/view.do?no=7323',
-        publishedAt: '2026-11-30',
       },
     ],
   },
