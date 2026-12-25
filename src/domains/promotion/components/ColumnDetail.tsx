@@ -246,26 +246,51 @@ function ColumnBlockView(props: { block: ColumnBlock }) {
             </Table.Body>
           </Table.Root>
 
-          {/* 좁은 화면: 가로 스크롤 없이 항목별 카드로 쌓는다 */}
-          <Stack hideFrom="md" gap={3}>
-            {block.rows.map((row) => (
-              <Box key={row[0]} borderWidth="1px" borderColor="gray.200" borderRadius="md" overflow="hidden">
-                <Text bg="gray.800" color="white" fontWeight="bold" fontSize={BODY_FONT_SIZE} px={4} py={2}>
-                  {row[0]}
-                </Text>
-                {row.slice(1).map((cell, index) => (
-                  <Box key={index} px={4} py={3} borderTopWidth={index === 0 ? 0 : '1px'} borderColor="gray.100">
-                    <Text fontSize="md" fontWeight="bold" color="orange.600">
-                      {block.headers[index + 1]}
-                    </Text>
-                    <Text fontSize={BODY_FONT_SIZE} lineHeight="1.7" wordBreak="keep-all">
-                      {cell}
-                    </Text>
-                  </Box>
+          {/* 좁은 화면: 가로 스크롤 없이 항목별 카드로 쌓는다. compact 표는 칸이 좁아 표 그대로 보여 준다 */}
+          {block.compact ? (
+            <Table.Root hideFrom="md" size="sm" variant="outline" fontSize="md">
+              <Table.Header>
+                <Table.Row bg="gray.800">
+                  {block.headers.map((header) => (
+                    <Table.ColumnHeader key={header} color="white" fontWeight="bold" fontSize="md">
+                      {header}
+                    </Table.ColumnHeader>
+                  ))}
+                </Table.Row>
+              </Table.Header>
+              <Table.Body>
+                {block.rows.map((row) => (
+                  <Table.Row key={row[0]}>
+                    {row.map((cell, index) => (
+                      <Table.Cell key={index} fontWeight={index === 0 ? 'bold' : 'normal'} color="gray.700">
+                        {cell}
+                      </Table.Cell>
+                    ))}
+                  </Table.Row>
                 ))}
-              </Box>
-            ))}
-          </Stack>
+              </Table.Body>
+            </Table.Root>
+          ) : (
+            <Stack hideFrom="md" gap={3}>
+              {block.rows.map((row) => (
+                <Box key={row[0]} borderWidth="1px" borderColor="gray.200" borderRadius="md" overflow="hidden">
+                  <Text bg="gray.800" color="white" fontWeight="bold" fontSize={BODY_FONT_SIZE} px={4} py={2}>
+                    {row[0]}
+                  </Text>
+                  {row.slice(1).map((cell, index) => (
+                    <Box key={index} px={4} py={3} borderTopWidth={index === 0 ? 0 : '1px'} borderColor="gray.100">
+                      <Text fontSize="md" fontWeight="bold" color="orange.600">
+                        {block.headers[index + 1]}
+                      </Text>
+                      <Text fontSize={BODY_FONT_SIZE} lineHeight="1.7" wordBreak="keep-all">
+                        {cell}
+                      </Text>
+                    </Box>
+                  ))}
+                </Box>
+              ))}
+            </Stack>
+          )}
         </>
       );
 
