@@ -7,7 +7,8 @@ export type ColumnInline = string | { strong: string } | { link: string; to: str
 export type ColumnBlock =
   | { type: 'heading'; text: string }
   | { type: 'list'; ordered?: boolean; items: ColumnInline[][] }
-  | { type: 'table'; headers: string[]; rows: string[][] }
+  /** compact: 칸이 적고 값이 짧은 표. 휴대폰에서도 카드로 풀지 않고 표 그대로 보여 준다 */
+  | { type: 'table'; headers: string[]; rows: string[][]; compact?: boolean }
   | { type: 'note'; text: string }
   | { type: 'faq'; items: { question: string; answer: string | ColumnInline[] }[] };
 
