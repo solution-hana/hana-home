@@ -5,6 +5,9 @@ import type { Column } from '@/types/column';
  *
  * 새 글은 이 배열에 객체 1개를 추가하고,
  * scripts/routes.mjs 의 CONTENT_ROUTES 에 /promotion/column/<slug> 를 함께 추가한다.
+ *
+ * modifiedAt 은 본문을 실제로 크게 바꾼 글에만 적는다. 오타나 링크만 고친 글에는 적지 않는다
+ * (첫 화면이 게시일과 최종 수정일 중 늦은 날짜로 글을 고르기 때문이다).
  */
 export const COLUMNS: Column[] = [
   {
@@ -3270,11 +3273,24 @@ export function findColumn(slug: string | undefined) {
   return COLUMNS.find((column) => column.slug === slug);
 }
 
-/** 게시일이 늦은 글부터 count편. 게시일이 같으면 배열에 적힌 순서를 따른다 */
+/** 글이 마지막으로 바뀐 날 — 게시일과 최종 수정일 중 늦은 날짜 */
+function latestDate(column: Column) {
+  return column.modifiedAt && column.modifiedAt > column.publishedAt ? column.modifiedAt : column.publishedAt;
+}
+
+/**
+ * 새로 올리거나 내용을 고친 글부터 count편.
+ * 게시일과 최종 수정일 중 늦은 날짜로 고르고, 같으면 게시일이 늦은 글, 그다음 배열에 적힌 순서를 따른다
+ */
 export function getLatestColumns(count: number) {
   return COLUMNS
     .map((column, index) => ({ column, index }))
-    .sort((a, b) => b.column.publishedAt.localeCompare(a.column.publishedAt) || a.index - b.index)
+    .sort(
+      (a, b) =>
+        latestDate(b.column).localeCompare(latestDate(a.column)) ||
+        b.column.publishedAt.localeCompare(a.column.publishedAt) ||
+        a.index - b.index,
+    )
     .slice(0, count)
     .map((entry) => entry.column);
 }
