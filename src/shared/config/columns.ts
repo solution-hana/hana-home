@@ -2916,17 +2916,17 @@ export const COLUMNS: Column[] = [
         publishedAt: '2026-06-22',
       },
       {
-        name: '한국에너지공단 재생에너지 클라우드플랫폼 발전량 산정 안내',
+        name: '한국에너지공단 재생에너지 클라우드플랫폼 발전량 산정 안내, 확인일',
         url: 'https://recloud.energy.or.kr/m/service/service_step04.do',
         publishedAt: '2026-12-26',
       },
       {
-        name: '한국전력공사 송·배전용 전기설비 이용규정 제68조, 제69조',
+        name: '한국전력공사 송·배전용 전기설비 이용규정 제68조, 제69조, 확인일',
         url: 'https://cyber.kepco.co.kr/ckepco/front/jsp/CY/H/C/CYHCHP00605.jsp',
         publishedAt: '2026-12-26',
       },
       {
-        name: '한국전력공사 기본공급약관 별표 4 표준시설부담금 단가표',
+        name: '한국전력공사 기본공급약관 별표 4 표준시설부담금 단가표, 확인일',
         url: 'https://cyber.kepco.co.kr/ckepco/front/jsp/CY/D/C/CYDCHP00404.jsp',
         publishedAt: '2026-12-26',
       },
