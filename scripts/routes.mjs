@@ -70,6 +70,7 @@ export const CONTENT_ROUTES = [
 
   // 태양광 뉴스 상세 경로는 src/shared/config/news.ts 의 slug와 일치해야 한다
   '/promotion/news',
+  '/promotion/news/rooftop-solar-fall-accident-white-paper-2026',
   '/promotion/news/rps-guideline-amendment-spot-conversion-contract-2026',
   '/promotion/news/sunlight-income-village-residents-meeting-2026',
   '/promotion/news/industrial-regional-electricity-tariff-2027',
