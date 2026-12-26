@@ -51,7 +51,9 @@ export default function ColumnLinkList(props: ColumnLinkListProps) {
                 {column.title}
               </Heading>
               <Text fontSize="sm" color="gray.500" fontFamily="pretendard">
-                {formatDateToKorean(column.publishedAt)}
+                {column.modifiedAt && column.modifiedAt !== column.publishedAt
+                  ? `최종 수정 ${formatDateToKorean(column.modifiedAt)}`
+                  : formatDateToKorean(column.publishedAt)}
               </Text>
             </RouterLink>
           </Link>
