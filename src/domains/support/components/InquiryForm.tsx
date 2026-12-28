@@ -5,7 +5,7 @@ import { Box, Button, Checkbox, Flex, Grid, Heading, Input, Text, Textarea, Fiel
 import type { Inquiry } from '@/types/common';
 
 import { useMinSubmitTime } from '@/shared/hooks/useMinSubmitTime';
-import { isValidPhoneNumber, formatPhoneNumberInput } from '@/shared/utils/validation';
+import { hasLotNumber, isValidPhoneNumber, formatPhoneNumberInput } from '@/shared/utils/validation';
 import { countLead } from '@/shared/utils/leadCounter';
 import { trackNaverAdConversion } from '@/shared/utils/naverAd';
 import { COMPANY_PHONE_NUMBER } from '@/shared/config/constants';
@@ -113,6 +113,8 @@ export default function InquiryForm() {
     // }
     if (!values.address?.trim()) {
       nextErrors.address = '설치 희망 주소를 입력해 주세요.';
+    } else if (!hasLotNumber(values.address)) {
+      nextErrors.address = `설치 희망 주소를 번지까지 적어 주세요. (예: 충남 논산시 ○○면 ○○리 123-4)\n주소를 모르시면 ${COMPANY_PHONE_NUMBER}로 전화해 주세요.`;
     }
     // if (!values.content?.trim()) {
     //   nextErrors.content = '문의 내용을 입력해 주세요.';
@@ -177,7 +179,7 @@ export default function InquiryForm() {
           fontSize={{ base: 'sm', md: 'md' }}
           color="gray.600"
         >
-          연락처와 지역, 설치 장소만 남겨 주시면 담당자가 연락드립니다.
+          연락처와 설치할 곳의 지번 주소를 남겨 주시면 담당자가 확인하고 연락드립니다.
         </Text>
       </Box>
 
@@ -194,7 +196,7 @@ export default function InquiryForm() {
         aria-controls="inquiryForm"
         onClick={() => setDetailOpen((prev) => !prev)}
       >
-        {detailOpen ? '자세히 문의 접기' : '자세히 문의 (주소·문의 내용까지 남기기)'}
+        {detailOpen ? '자세히 문의 접기' : '자세히 문의 (이름·문의 내용까지 남기기)'}
       </Button>
 
       <Box
@@ -428,11 +430,12 @@ export default function InquiryForm() {
             fontWeight="500" 
             color="gray.700"
           >
-            설치 희망 주소 (필수)
+            설치 희망 지번 주소 (필수)
           </Field.Label>
           <Input
             name="address"
-            placeholder=""
+            maxLength={100}
+            placeholder="예) 충남 논산시 ○○면 ○○리 123-4"
             borderRadius="lg"
             value={values.address}
             borderColor="gray.300"
@@ -547,7 +550,7 @@ export default function InquiryForm() {
           주택·공장·창고·축사 지붕이나 토지에 태양광 설치를 검토하고 계시면 위 양식으로 접수해 주세요.
         </PageGuideText>
         <PageGuideText>
-          1. 양식 작성: 이름 또는 상호명, 연락처, 설치 희망 주소를 적고 개인정보 수집 및 이용에 동의한 뒤 문의하기를 누릅니다.
+          1. 양식 작성: 연락처와 설치할 곳의 지번 주소를 번지까지 적고, 설치 장소를 고른 다음 개인정보 수집 및 이용에 동의한 뒤 문의 남기기를 누릅니다. 이름과 문의 내용까지 남기시려면 '자세히 문의'를 펼쳐 주세요.
         </PageGuideText>
         <PageGuideText>
           2. 검토: 담당자가 남겨 주신 주소와 문의 내용을 확인합니다.
@@ -557,7 +560,7 @@ export default function InquiryForm() {
         </PageGuideText>
         <PageGuideText>
           문의 내용 칸에 희망 상담일, 설치하려는 곳(지붕·토지), 생각하시는 설치 용량을 적어 주시면 검토에 참고합니다.
-          용량을 모르셔도 주소만 적어 주시면 됩니다.
+          용량을 모르셔도 주소만 번지까지 적어 주시면 됩니다.
           전화 상담을 원하시면 대표번호 {COMPANY_PHONE_NUMBER}로 연락해 주세요.
         </PageGuideText>
         <PageGuideText>
