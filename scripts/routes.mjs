@@ -29,6 +29,9 @@ export const CONTENT_ROUTES = [
   '/promotion/social-contribution',
   // 태양광 정보 상세 경로는 src/shared/config/columns.ts 의 slug와 일치해야 한다
   '/promotion/column',
+  '/promotion/column/solar-generation-business-license',
+  '/promotion/column/solar-periodic-inspection-cycle',
+  '/promotion/column/agrivoltaic-solar-permit-requirements',
   '/promotion/column/industrial-regional-tariff-factory-roof-solar-savings',
   '/promotion/column/livestock-barn-roof-solar-requirements',
   '/promotion/column/what-is-solar-net-metering',
@@ -70,6 +73,7 @@ export const CONTENT_ROUTES = [
 
   // 태양광 뉴스 상세 경로는 src/shared/config/news.ts 의 slug와 일치해야 한다
   '/promotion/news',
+  '/promotion/news/grid-reliability-standard-spring-autumn-plan-2026',
   '/promotion/news/rooftop-solar-fall-accident-white-paper-2026',
   '/promotion/news/rps-guideline-amendment-spot-conversion-contract-2026',
   '/promotion/news/sunlight-income-village-residents-meeting-2026',
