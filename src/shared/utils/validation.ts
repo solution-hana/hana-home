@@ -52,6 +52,17 @@ export function formatPhoneNumberInput(value: string): string {
   return `${area}-${splitSubscriber(rest)}`;
 }
 
+// 동·리(또는 도로명의 로·길, 종로1가 같은 가) 뒤에 번지 숫자가 있어야 한다. '산 12', '읍내리(안마을) 12'도 받는다.
+const LOT_ADDRESS_REGEX = /[동리가로길]\s*(\([^)]*\)\s*)?(산\s*)?[0-9]/;
+
+/**
+ * 지붕이나 땅을 찾을 수 있게 번지까지 적은 주소인지 검사한다.
+ * 시·군이나 읍·면·동까지만 적은 주소는 거절한다. 실제로 있는 번지인지는 확인하지 않는다.
+ */
+export function hasLotNumber(address: string): boolean {
+  return LOT_ADDRESS_REGEX.test((address ?? '').trim());
+}
+
 /**
  * 이메일 로컬파트 + 도메인을 합쳐 이메일 포맷 검사
  * @param email - @ 앞쪽 로컬 파트
