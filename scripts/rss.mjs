@@ -11,6 +11,7 @@ import { CONTENT_ROUTES } from './routes.mjs';
  * - CONTENT_ROUTES 에 있는 글만 싣는다(공개 경로와 피드가 어긋나지 않게).
  * - 네이버 서치어드바이저 'RSS 제출'과 검색엔진 수집용. 네이버 안내대로 본문 전체를 content:encoded 에 담는다.
  * - 본문은 화면(ColumnDetail·NewsDetail)과 같은 순서로 만든다. 화면 구성을 바꾸면 여기도 같이 고친다.
+ * - 피드 안의 링크는 우리 사이트 주소만 둔다. 출처처럼 바깥으로 가는 링크는 글자만 싣는다(화면의 링크는 그대로).
  * - 태양광 정보(칼럼)는 모두 싣고, 뉴스는 최근 30개까지 싣는다.
  */
 const HOSTNAME = 'https://www.solutionhana.co.kr';
@@ -48,6 +49,10 @@ function toAbsoluteUrl(to) {
   return /^https?:\/\//.test(to) ? to : `${HOSTNAME}${to.startsWith('/') ? '' : '/'}${to}`;
 }
 
+function isOwnUrl(url) {
+  return url === HOSTNAME || url.startsWith(`${HOSTNAME}/`);
+}
+
 function inlineHtml(parts) {
   if (typeof parts === 'string') {
     return escapeXml(parts);
@@ -60,7 +65,10 @@ function inlineHtml(parts) {
       }
 
       if ('link' in part) {
-        return `<a href="${escapeXml(toAbsoluteUrl(part.to))}">${escapeXml(part.link)}</a>`;
+        const url = toAbsoluteUrl(part.to);
+
+        // 서치어드바이저 안내: 피드 안의 주소는 모두 우리 사이트 주소여야 한다 → 바깥 주소는 글자만 싣는다
+        return isOwnUrl(url) ? `<a href="${escapeXml(url)}">${escapeXml(part.link)}</a>` : escapeXml(part.link);
       }
 
       return `<strong>${escapeXml(part.strong)}</strong>`;
@@ -116,7 +124,11 @@ function sourcesHtml(sources) {
   }
 
   const items = sources
-    .map((source) => `<li><a href="${escapeXml(source.url)}">${escapeXml(source.name)}</a> (${toDotDate(source.publishedAt)})</li>`)
+    .map((source) => {
+      const name = isOwnUrl(source.url) ? `<a href="${escapeXml(source.url)}">${escapeXml(source.name)}</a>` : escapeXml(source.name);
+
+      return `<li>${name} (${toDotDate(source.publishedAt)})</li>`;
+    })
     .join('');
 
   return `<h2>출처</h2><ul>${items}</ul>`;
