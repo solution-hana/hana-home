@@ -20,6 +20,8 @@ export function IntroHeader(props: IntroHeaderProps) {
     <Stack 
       py={10}
       width="100%"
+      // 아래 글자가 오른쪽에서 밀려 들어오는 동안 화면이 옆으로 넓어지지 않게 자른다
+      overflowX="clip"
     >
       <Text 
         p={4}
