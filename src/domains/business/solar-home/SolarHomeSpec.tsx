@@ -14,7 +14,7 @@ const specItems = [
   { key: '프레임', val: '6063-T5 산화피막 알루미늄 합금' },
   {
     key: '설계',
-    val: '전면 — 반사방지막 코팅 / 저철분 강화유리 / EVA 봉지재\n후면 — EVA 봉지재 / 블랙 내후성 필름',
+    val: '전면 — 반사방지막 코팅 / 저철분 강화유리 / EVA 봉지재\n후면 — EVA 봉지재 / 투명 내후성 필름',
   },
 ];
 
@@ -67,7 +67,7 @@ export default function SolarHomeSpec() {
               color="orange.500"
               mb={3}
             >
-              제품 사양
+              제품 사양 (제조사 자료 기준)
             </Text>
             <Heading
               as="h2"
