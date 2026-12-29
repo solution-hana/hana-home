@@ -84,7 +84,7 @@ export default function SolarHomeHero() {
           flexWrap="wrap"
         >
           {[
-            { num: '120만', label: '연간 최대 절감 금액' },
+            { num: '113만', label: '연간 절감액(월 700kWh 계산 예시)' },
             { num: '25년', label: '모듈 출력 보증(제조사 기준)' },
             { num: '12년', label: '모듈 제품 보증(제조사 기준)' },
           ].map((item) => (

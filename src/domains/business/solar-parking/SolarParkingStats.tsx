@@ -3,9 +3,7 @@ import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 
 const stats = [
-  { num: '25년', label: '모듈 출력 보증 기간' },
-  { num: '최대 40%↓', label: '전기요금 절감 가능' },
-  { num: '5~7년', label: '평균 투자 회수 기간' },
+  { num: '25년', label: '모듈 출력 보증(제조사 기준)' },
   { num: 'CO₂ 절감', label: '운영 중 직접 배출 최소화' },
 ];
 
@@ -28,7 +26,7 @@ export default function SolarParkingStats() {
       transform={isView ? 'translateY(0)' : 'translateY(100px)'}
       transition="opacity 0.7s ease, transform 0.7s ease"
     >
-      <Grid templateColumns={{ base: 'repeat(2, 2fr)', md: 'repeat(4, 1fr)' }} gap={8}>
+      <Grid templateColumns="repeat(2, 1fr)" gap={8}>
           {stats.map((item) => (
             <Box key={item.label} textAlign="center">
               <Text
@@ -45,6 +43,7 @@ export default function SolarParkingStats() {
                 color="whiteAlpha.800"
                 fontWeight="800"
                 mt={1}
+                wordBreak="keep-all"
                 letterSpacing="0.1em"
                 fontFamily="pretendard"
                 textShadow="0 0 20px 0 rgba(0, 0, 0, 0.62)"
