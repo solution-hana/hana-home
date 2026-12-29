@@ -40,6 +40,8 @@ export default function Business() {
     <Box
       minH="100vh"
       bg="#0c0e14"
+      // 카드 묶음이 오른쪽에서 밀려 들어오는 동안 화면이 옆으로 넓어지지 않게 자른다
+      overflowX="clip"
       px={{ base: "24px", md: "0px" }}
       py={{ base: "48px", md: "80px" }}
     >
