@@ -4,7 +4,7 @@ import { LucideChevronRight } from 'lucide-react';
 import { Box, Flex, Heading, Link, Stack, Text } from '@chakra-ui/react';
 
 import { COLUMNS } from '@/shared/config/columns';
-import { formatDateToKorean } from '@/shared/utils/date';
+import { formatPostDate } from '@/shared/utils/date';
 
 export default function ColumnList() {
   return (
@@ -80,7 +80,7 @@ export default function ColumnList() {
                       {column.summary}
                     </Text>
                     <Text fontSize="sm" color="gray.500">
-                      {formatDateToKorean(column.publishedAt)}
+                      {formatPostDate(column.publishedAt, column.modifiedAt)}
                     </Text>
                   </Box>
                   <Box color="orange.500" flexShrink={0}>

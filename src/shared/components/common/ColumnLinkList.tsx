@@ -4,7 +4,7 @@ import { Box, Heading, Link, SimpleGrid, Text } from '@chakra-ui/react';
 
 import type { Column } from '@/types/column';
 
-import { formatDateToKorean } from '@/shared/utils/date';
+import { formatPostDate } from '@/shared/utils/date';
 
 interface ColumnLinkListProps {
   columns: Column[];
@@ -51,9 +51,7 @@ export default function ColumnLinkList(props: ColumnLinkListProps) {
                 {column.title}
               </Heading>
               <Text fontSize="sm" color="gray.500" fontFamily="pretendard">
-                {column.modifiedAt && column.modifiedAt !== column.publishedAt
-                  ? `최종 수정 ${formatDateToKorean(column.modifiedAt)}`
-                  : formatDateToKorean(column.publishedAt)}
+                {formatPostDate(column.publishedAt, column.modifiedAt)}
               </Text>
             </RouterLink>
           </Link>
