@@ -55,9 +55,9 @@ export default function SolarParkingEv() {
               color="white"
               mb={5}
             >
-              전기차 충전과
+              전기차 충전기와
               <br />
-              완벽한 연계
+              연결
             </Heading>
             <Text color="gray.400" fontSize="md" maxW="560px" mb={8}>
               낮 시간대에 생산한 태양광 전력으로 전기차를 직접 충전하고, 남는
