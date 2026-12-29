@@ -8,12 +8,12 @@ const causes = [
   {
     icon: <LucideZap size={24} strokeWidth={2} />,
     title: "성능 저하 문제",
-    description: "태양광 모듈은 년마다 약 0.4% ~ 0.7% 정도 효율이 감소합니다. 노후 설비는 발전 성능이 저하될 수 있습니다.",
+    description: "태양광 모듈은 해마다 출력이 조금씩 줄어듭니다. 여러 나라의 측정값을 모은 연구에서 결정질 모듈의 감소율은 중앙값이 해마다 0.5~0.6%입니다(미국 국립재생에너지연구소, 2016년).",
   },
   {
     icon: <LucideWrench size={24} strokeWidth={2} />,
     title: "인버터 수명 한계",
-    description: "인버터는 평균 수명은 약 10~15년이며 노후 인버터는 고장률과 유지관리 비용이 증가할 수 있습니다.",
+    description: "스트링 인버터는 보통 10~15년 쓰고, 모듈을 쓰는 동안 바꿔야 할 수 있습니다(미국 에너지부 안내). 오래된 인버터는 고장과 유지관리 비용이 늘 수 있습니다.",
   },
   {
     icon: <LucideCircleDollarSign size={24} strokeWidth={2} />,

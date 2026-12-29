@@ -30,7 +30,7 @@ const effectsData = [
       "실시간 모니터링 기능을 통한 운영 효율 향상",
       "동일 부지에서 발전 성능 개선 가능",
     ],
-    stat: { value: "최대 30", suffix: "%", label: "발전 효율 개선" },
+    stat: { value: "발전 성능", suffix: "", label: "개선" },
   },
   {
     title: "수익 구조 개선",
@@ -39,7 +39,7 @@ const effectsData = [
       "설비 효율 개선으로 발전량 증가 기대",
       "장기적인 발전 수익 구조 안정화",
     ],
-    stat: { value: "25", suffix: "년", label: "모듈 출력 보증" },
+    stat: { value: "25", suffix: "년", label: "모듈 출력 보증(제조사 기준)" },
   },
   {
     title: "발전소 운영 수명 연장",
