@@ -4,11 +4,6 @@ import { useRef } from 'react';
 
 const stats = [
   {
-    value: "최대 30",
-    suffix: "%",
-    label: "발전 효율 개선",
-  },
-  {
     value: "투자 회수 기간 단축 가능",
     suffix: "",
     label: "",
@@ -21,7 +16,7 @@ const stats = [
   {
     value: "25",
     suffix: "년",
-    label: "모듈 출력 보증",
+    label: "모듈 출력 보증(제조사 기준)",
   },
 ];
 
@@ -129,7 +124,7 @@ export default function RepoweringHeader() {
         borderRadius="xl"
         backgroundColor="blackAlpha.50"
         boxShadow="0 0 15px rgba(0, 0, 0, 0.3)"
-        templateColumns={{ base: '1fr 1fr', md: '1fr 1fr 1fr 1fr' }}
+        templateColumns={{ base: '1fr', md: '1fr 1fr 1fr' }}
         ref={ref}
         opacity={isView ? 1 : 0}
         transform={isView ? "translateY(0)" : "translateY(30px)"}
