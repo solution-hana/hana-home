@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X } from 'lucide-react';
+import { Phone, X } from 'lucide-react';
 
 import { Flex, Image, Collapsible, Link, Box, Text } from '@chakra-ui/react';
 
@@ -51,7 +51,12 @@ function ChannelLink({ name, image, url, desktopOnly }: ChannelLinkProps) {
   );
 }
 
-export function PromotionButton() {
+interface PromotionButtonProps {
+  /** 휴대폰 아래 상담 줄(전화·카톡·문의)이 있는 화면인지. 없는 화면에서는 목록에 전화·카톡을 남긴다 */
+  hasContactBar: boolean;
+}
+
+export function PromotionButton({ hasContactBar }: PromotionButtonProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -68,7 +73,10 @@ export function PromotionButton() {
           gap={{ base: 1, md: 2.5 }}
           alignItems={{ base: 'flex-start', md: 'flex-end' }}
           flexDirection={{ base: 'row', md: 'column' }}
-          justifyContent="center"
+          flexWrap={{ base: 'wrap', md: 'nowrap' }}
+          maxW={{ base: 'calc(100vw - 114px)', md: 'none' }}
+          w={{ base: 'max-content', md: 'auto' }}
+          justifyContent={{ base: 'flex-end', md: 'center' }}
           rounded={{ base: '2xl', md: 'none' }}
           backgroundColor={{ base: 'whiteAlpha.950', md: 'transparent' }}
           boxShadow={{ base: '0 1px 8px -4px rgba(0,0,0,0.8)', md: 'none' }}
@@ -104,7 +112,30 @@ export function PromotionButton() {
               </a>
             </Text>
           </Box>
-          <ChannelLink {...PROMOTION_KAKAO_LINK} desktopOnly />
+          {/* 휴대폰: 아래 상담 줄이 없는 화면(문의 화면)에서만 전화·카톡을 목록에 남긴다 */}
+          {!hasContactBar && (
+            <Link
+              href={COMPANY_PHONE_HREF}
+              display={{ base: 'flex', md: 'none' }}
+              flexDirection="column"
+              alignItems="center"
+              justifyContent="center"
+              gap={0.5}
+              minW="46px"
+              outline="none"
+              textDecoration="none"
+              _hover={{ textDecoration: 'none' }}
+              onClick={() => { countLead('call'); void trackNaverAdConversion('call'); }}
+            >
+              <Flex w={9} h={9} alignItems="center" justifyContent="center" rounded="full" bg="orange.600" color="white">
+                <Phone width={18} height={18} strokeWidth={2.2} />
+              </Flex>
+              <Text fontFamily="Pretendard" fontSize="10px" fontWeight="700" color="gray.800" whiteSpace="nowrap" letterSpacing="-0.02em">
+                전화
+              </Text>
+            </Link>
+          )}
+          <ChannelLink {...PROMOTION_KAKAO_LINK} desktopOnly={hasContactBar} />
           {PROMOTION_NAV_LINKS.map((link) => (
             <ChannelLink key={link.name} {...link} />
           ))}

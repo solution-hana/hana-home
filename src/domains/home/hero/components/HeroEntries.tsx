@@ -7,7 +7,7 @@ const ENTRIES = [
   { icon: Factory, title: '공장·창고 지붕', desc: '전기요금 줄이기, 전기 팔기', href: '/business/ppa' },
   { icon: Building2, title: '축사 지붕', desc: '축사 위에서 전기 만들어 팔기', href: '/business/rps' },
   { icon: House, title: '주택 지붕', desc: '집에서 쓰는 전기 줄이기', href: '/business/solar-home' },
-  { icon: Mountain, title: '땅(토지)', desc: '설치가 되는 땅인지 확인', href: '/business/rps' },
+  { icon: Mountain, title: '땅(토지)', desc: '설치가 되는 땅인지 확인', href: '/support/inquiry' },
 ] as const;
 
 export default function HeroEntries() {
@@ -23,7 +23,7 @@ export default function HeroEntries() {
       >
         가지고 계신 곳을 골라 주세요
       </Text>
-      <SimpleGrid columns={{ base: 2, md: 4 }} gap={{ base: 2.5, md: 4 }}>
+      <SimpleGrid data-hero-entries columns={{ base: 2, md: 4 }} gap={{ base: 2.5, md: 4 }}>
         {ENTRIES.map((entry) => (
           <Box
             key={entry.title}

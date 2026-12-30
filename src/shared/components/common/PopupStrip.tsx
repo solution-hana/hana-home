@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { X } from 'lucide-react';
 import { Box, Flex, Text } from '@chakra-ui/react';
 
 import Popup from '@/shared/components/common/Popup';
@@ -19,7 +18,7 @@ interface PopupStripProps {
  * 첫 화면 공지를 한 줄 띠로 보여 준다.
  * - 큰 팝업이 첫 문구와 문의 단추를 가리지 않도록 머리 아래 한 줄만 차지한다.
  * - '보기': 이동할 주소가 있으면 그 주소로 가고, 없으면 원래 팝업 내용을 띠 아래에 펼친다.
- * - 닫기(×): 오늘 하루 보이지 않는다.
+ * - '오늘 닫기': 오늘 하루 보이지 않는다.
  */
 export default function PopupStrip({ title, text, imageUrl, link, storageKey }: PopupStripProps) {
   const [visible, setVisible] = useState(() => !isPopupHiddenForToday(storageKey));
@@ -90,9 +89,22 @@ export default function PopupStrip({ title, text, imageUrl, link, storageKey }: 
           </Text>
         ) : null}
 
-        <Box asChild flexShrink={0} p={1} cursor="pointer" opacity={0.85} _hover={{ opacity: 1 }}>
-          <button type="button" aria-label="오늘 하루 닫기" onClick={handleClose}>
-            <X width={16} height={16} strokeWidth={2.5} />
+        <Box
+          asChild
+          flexShrink={0}
+          px={1.5}
+          py={1}
+          fontSize="12px"
+          fontWeight="600"
+          whiteSpace="nowrap"
+          cursor="pointer"
+          opacity={0.85}
+          borderLeftWidth="1px"
+          borderLeftColor="whiteAlpha.400"
+          _hover={{ opacity: 1 }}
+        >
+          <button type="button" onClick={handleClose}>
+            오늘 닫기
           </button>
         </Box>
       </Flex>
@@ -105,7 +117,10 @@ export default function PopupStrip({ title, text, imageUrl, link, storageKey }: 
             imageUrl={imageUrl}
             open
             onOpenChange={(open) => {
-              if (!open) setExpanded(false);
+              if (open) return;
+              setExpanded(false);
+              // 펼친 공지에서 '오늘 하루 보지 않기'를 눌렀으면 띠도 같이 닫는다
+              if (isPopupHiddenForToday(storageKey)) setVisible(false);
             }}
             storageKey={storageKey}
           />

@@ -16,7 +16,7 @@ export default function MainPage() {
   return (
     <PageLayout showSubHero={false}>
       {/* hero section */}
-      <Hero />
+      <Hero noticeCount={popups.length} />
       {/* insight section */}
       <Insight />
       {/* business section */}

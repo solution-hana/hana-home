@@ -3,7 +3,12 @@ import { Box } from '@chakra-ui/react';
 import HeroContents from './components/HeroContents';
 import HeroBackgroundImages from './components/HeroBackgroundImages';
 
-export default function Hero() {
+interface HeroProps {
+  /** 머리 아래에 뜨는 공지 띠의 수. 두 건부터는 띠 높이만큼 첫 문구를 내린다 */
+  noticeCount?: number;
+}
+
+export default function Hero({ noticeCount = 0 }: HeroProps) {
   return (
     <Box
       position='relative'
@@ -26,7 +31,7 @@ export default function Hero() {
         pointerEvents: 'none',
       }}
     >
-      <HeroContents />
+      <HeroContents extraNotices={Math.max(0, noticeCount - 1)} />
       <HeroBackgroundImages />
     </Box>
   );

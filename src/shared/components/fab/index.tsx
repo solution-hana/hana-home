@@ -6,15 +6,28 @@ import { MobileContactBar, MOBILE_CONTACT_BAR_SPACE } from './MobileContactBar';
 import { PromotionButton } from './PromotionButton';
 import { ScrollTopButton } from './ScrollTopButton';
 
-// 세로가 짧은 휴대폰(높이 800 미만)에서 화면 맨 위에 있는지
-const SHORT_PHONE_QUERY = '(max-width: 767px) and (max-height: 799px)';
-const isShortPhoneAtTop = () => window.matchMedia(SHORT_PHONE_QUERY).matches && window.scrollY < 24;
+// 휴대폰 첫 화면을 처음 열었을 때(맨 위) 떠 있는 단추가 입구 네 칸을 가리는지.
+// 화면이 짧거나 공지 띠가 여러 건이면 네 칸이 단추 자리까지 내려온다. 그때만 단추를 감춘다.
+const FAB_RESERVED_HEIGHT = 196; // 아래 상담 줄 + 여백 + 닫힌 단추 묶음 높이
+const isCoveringEntriesAtTop = () => {
+  if (!window.matchMedia('(max-width: 767px)').matches || window.scrollY >= 24) return false;
+  const entries = document.querySelector('[data-hero-entries]');
+  if (!entries) return false;
+  return entries.getBoundingClientRect().bottom > window.innerHeight - FAB_RESERVED_HEIGHT;
+};
 const subscribeViewport = (onChange: () => void) => {
   window.addEventListener('scroll', onChange, { passive: true });
   window.addEventListener('resize', onChange);
+  // 공지가 늦게 불려 와 첫 화면 높이가 바뀌는 때도 다시 잰다
+  const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(onChange);
+  observer?.observe(document.body);
+  // 첫 화면 글자가 아래에서 올라오는 효과가 끝난 뒤의 자리로 다시 잰다
+  const timers = [600, 1500, 3000, 5000].map((ms) => window.setTimeout(onChange, ms));
   return () => {
     window.removeEventListener('scroll', onChange);
     window.removeEventListener('resize', onChange);
+    observer?.disconnect();
+    timers.forEach((timer) => window.clearTimeout(timer));
   };
 };
 
@@ -23,10 +36,8 @@ export default function FloatingActionButton() {
   // 문의 화면에는 하단 상담 버튼 줄이 없으므로 떠 있는 버튼을 원래 자리에 둔다
   const hasContactBar = !pathname.startsWith('/support/inquiry');
 
-  // 첫 화면을 세로가 짧은 휴대폰(높이 800 미만)에서 처음 열면 떠 있는 단추가 입구 네 칸의 오른쪽 아래와 겹친다.
-  // 그 경우에만 맨 위에 있는 동안 단추를 감추고, 조금이라도 내리면 다시 보인다.
-  const shortPhoneAtTop = useSyncExternalStore(subscribeViewport, isShortPhoneAtTop, () => false);
-  const hiddenAtTop = pathname === '/' && shortPhoneAtTop;
+  const coveringEntries = useSyncExternalStore(subscribeViewport, isCoveringEntriesAtTop, () => false);
+  const hiddenAtTop = pathname === '/' && coveringEntries;
 
   return (
     <>
@@ -44,7 +55,7 @@ export default function FloatingActionButton() {
         visibility={hiddenAtTop ? 'hidden' : 'visible'}
         transition="opacity 0.2s ease"
       >
-        <PromotionButton />
+        <PromotionButton hasContactBar={hasContactBar} />
         <ScrollTopButton />
       </Stack>
       <MobileContactBar />

@@ -6,13 +6,21 @@ import { Impactor } from '@/shared/components/common/Impactor';
 
 import HeroEntries from './HeroEntries';
 
-export default function HeroContents() {
+interface HeroContentsProps {
+  /** 첫 번째 말고 더 뜨는 공지 띠의 수 */
+  extraNotices?: number;
+}
+
+// 공지 띠 하나가 차지하는 높이(휴대폰은 두 줄까지라 더 높다)
+const STRIP_SPACE = { base: 60, md: 50 };
+
+export default function HeroContents({ extraNotices = 0 }: HeroContentsProps) {
   const navigate = useNavigate();
   return (
       <Container
         maxW='container.xl'
         minH='100vh'
-        pt={{ base: '160px', md: '184px' }}
+        pt={{ base: `${160 + extraNotices * STRIP_SPACE.base}px`, md: `${184 + extraNotices * STRIP_SPACE.md}px` }}
         pb={{ base: '80px', md: '56px' }}
         position='relative'
         zIndex='1'
