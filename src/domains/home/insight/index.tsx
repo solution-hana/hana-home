@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
-import { Box, Flex, Group, Stack } from '@chakra-ui/react';
+import { Link as RouterLink } from 'react-router-dom';
+import { Box, Flex, Group, Stack, Text } from '@chakra-ui/react';
 
 import { Region } from '@/types/common';
 
@@ -19,7 +20,15 @@ import { SmpWeeklyChart } from './components/SmpWeeklyChart';
 import { RecMonthlyChart } from './components/RecMonthlyChart';
 import { InSightHeadDesktop, InSightHeadMobile } from './components/InSightHead';
 
-export default function Insight() {
+// 발전소 운영자용 시세 자리(발전사업RPS 화면 아래)
+export const OWNER_MARKET_ID = 'owner-market';
+export const OWNER_MARKET_PATH = `/business/rps#${OWNER_MARKET_ID}`;
+
+/**
+ * 이미 발전소를 운영하는 분이 보는 시세(SMP, REC 현물, 합산, 차트 전체).
+ * REC 현물과 합산 단가는 2026년 말까지 REC를 발급받은 발전소에 해당하므로 첫 화면에는 두지 않고 여기서 보여 준다.
+ */
+export function OwnerMarketInsight() {
   const { isDesktop } = useResponsive();
   
   // 주간 SMP 데이터
@@ -136,6 +145,74 @@ export default function Insight() {
               </Impactor>
             </Box>
           </Group>
+        </Stack>
+      </Flex>
+    </Box>
+  );
+}
+/**
+ * 첫 화면 시세: SMP 만 보여 준다.
+ * 새로 시작하는 고객이 REC 현물·합산 단가를 자기 단가로 읽지 않도록, 그 숫자는 발전소 운영자용 자리(발전사업RPS 화면 아래)로 옮겼다.
+ */
+export default function Insight() {
+  const { isDesktop } = useResponsive();
+
+  const { data: weeklySmpData } = useWeeklySmp() as { data: SmpDailyWeightedSummary[] };
+  const [region, setRegion] = useState<Region>('LAND');
+
+  const latestSmpData = weeklySmpData?.[weeklySmpData.length - 1];
+  const previousSmpData = weeklySmpData?.[weeklySmpData.length - 2];
+
+  return (
+    <Box
+      width="100%"
+      height="100%"
+      bg="transparent"
+      mx="auto"
+      my={8}
+      py={{ base: "48px", md: "80px" }}
+      px={{ base: 4, md: 8 }}
+      display="flex"
+      alignItems="center"
+      flexDirection="column"
+      justifyContent="center"
+    >
+      <Flex width="100%" maxW="1280px" flexDirection="column" gap={8}>
+        <Impactor direction="bottom" once>
+          <Box px={8}>
+            {isDesktop ? <InSightHeadDesktop region={region} setRegion={setRegion} /> : <InSightHeadMobile region={region} setRegion={setRegion} />}
+          </Box>
+        </Impactor>
+
+        <Stack width='100%' px={isDesktop ? 8 : 0} mt={4} gap={6}>
+          <Group
+            display='flex'
+            flexDirection={isDesktop ? 'row' : 'column'}
+            alignItems='stretch'
+            justifyContent='stretch'
+            gap={8}
+            width='100%'
+            flexWrap='nowrap'
+          >
+            <Box flex={isDesktop ? 1 : undefined} minWidth={0} width={isDesktop ? undefined : '100%'}>
+              <Impactor direction="bottom" once>
+                <SmpMarketPrice region={region} latestSmpData={latestSmpData!} previousSmpData={previousSmpData!} />
+              </Impactor>
+            </Box>
+            <Box flex={isDesktop ? 2 : undefined} minWidth={0} width={isDesktop ? undefined : '100%'}>
+              <Impactor direction="bottom" once delay={1}>
+                <SmpWeeklyChart region={region} data={weeklySmpData!} />
+              </Impactor>
+            </Box>
+          </Group>
+
+          <Text fontSize={{ base: 'sm', md: 'md' }} color="gray.600" textAlign={{ base: 'left', md: 'center' }} wordBreak="keep-all">
+            이미 발전소를 운영 중이신가요? REC 현물 시세와 합산 단가는{' '}
+            <Text asChild color="orange.600" fontWeight="700" textDecoration="underline">
+              <RouterLink to={OWNER_MARKET_PATH}>발전소 운영자용 시세</RouterLink>
+            </Text>
+            에서 보실 수 있습니다.
+          </Text>
         </Stack>
       </Flex>
     </Box>

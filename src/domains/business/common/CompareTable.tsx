@@ -25,18 +25,18 @@ const ROWS: {
   },
   {
     criterion: '잉여 전력 처리',
-    ppa: { text: '남는 전력 판매 가능', Icon: HandCoins },
+    ppa: { text: '남는 전기는 그달 월평균 SMP로 판매 **', Icon: HandCoins },
     rps: { text: '생산 전력 전량 판매', Icon: HandCoins },
   },
   {
     criterion: '수익 구조',
-    ppa: { text: '전기요금 절감 + 잉여전력 판매', Icon: BarChart2 },
-    rps: { text: 'SMP + REC 판매 *', Icon: CircleDollarSign },
+    ppa: { text: '전기요금 절감 + 남는 전기 판매(월평균 SMP)', Icon: BarChart2 },
+    rps: { text: '새로 시작: 입찰 뒤 장기 고정가격 계약 / 기존: SMP + REC 판매 *', Icon: CircleDollarSign },
   },
   {
-    criterion: 'REC 가중치',
-    ppa: { text: '적용 없음', Icon: XCircle },
-    rps: { text: 'REC 가중치 적용 *', Icon: CircleCheckBig },
+    criterion: 'REC',
+    ppa: { text: '새로 시작하는 곳은 REC가 나오지 않음', Icon: XCircle },
+    rps: { text: '새로 시작: REC 없음 / 기존: REC 가중치 적용 *', Icon: CircleCheckBig },
   },
   {
     criterion: 'RE100 적용',
@@ -53,7 +53,7 @@ export default function CompareTable(props: CompareTableProps) {
   const { type } = props;
 
   return (
-    <Box mt={12} p={12}>
+    <Box mt={12} p={{ base: 0, md: 12 }}>
       <Heading
         fontSize={{ base: '20px', md: '28px', lg: '32px' }}
         fontWeight="800"
@@ -76,9 +76,9 @@ export default function CompareTable(props: CompareTableProps) {
       </Text>
 
       {/* Header row */}
-      <Grid templateColumns="1.2fr 1fr 1.2fr" gap={2} overflow="hidden">
+      <Grid templateColumns={{ base: "1.3fr 0.8fr 1.3fr", md: "1.2fr 1fr 1.2fr" }} gap={{ base: 1, md: 2 }} overflow="hidden">
         <GridItem
-          p={5}
+          p={{ base: 2, md: 5 }}
           display="flex"
           borderRadius="xl"
           borderWidth="1px"
@@ -96,7 +96,7 @@ export default function CompareTable(props: CompareTableProps) {
         </GridItem>
 
         <GridItem
-          p={5}
+          p={{ base: 2, md: 5 }}
           display="flex"
           justifyContent="center"
           alignItems="center"
@@ -118,7 +118,7 @@ export default function CompareTable(props: CompareTableProps) {
         </GridItem>
 
         <GridItem
-          p={5}
+          p={{ base: 2, md: 5 }}
           display="flex"
           flexDirection="column"
           justifyContent="center"
@@ -143,14 +143,14 @@ export default function CompareTable(props: CompareTableProps) {
         return (
           <Grid
             key={index}
-            templateColumns="1.2fr 1fr 1.2fr"
-            gap={2}
+            templateColumns={{ base: "1.3fr 0.8fr 1.3fr", md: "1.2fr 1fr 1.2fr" }}
+            gap={{ base: 1, md: 2 }}
             mt={2}
             borderRadius="xl"
             overflow="hidden"
           >
             <GridItem
-              p={5}
+              p={{ base: 2, md: 5 }}
               display="flex"
               alignItems="center"
               flexDirection={{ base: 'column', md: 'row' }}
@@ -188,7 +188,7 @@ export default function CompareTable(props: CompareTableProps) {
             </GridItem>
 
             <GridItem
-              p={5}
+              p={{ base: 2, md: 5 }}
               display="flex"
               justifyContent="center"
               alignItems="center"
@@ -210,7 +210,7 @@ export default function CompareTable(props: CompareTableProps) {
             </GridItem>
 
             <GridItem
-              p={5}
+              p={{ base: 2, md: 5 }}
               display="flex"
               alignItems="center"
               flexDirection={{ base: 'column', md: 'row' }}
@@ -251,7 +251,10 @@ export default function CompareTable(props: CompareTableProps) {
       })}
 
       <Text mt={4} fontSize={{ base: 'xs', md: 'sm' }} color="gray.600" fontFamily="pretendard" lineHeight="1.7" wordBreak="keep-all">
-        * {REC_BASIS_NOTE}입니다. {REC_2027_TEXT}
+        * '기존'은 {REC_BASIS_NOTE}입니다. {REC_2027_TEXT}
+      </Text>
+      <Text mt={2} fontSize={{ base: 'xs', md: 'sm' }} color="gray.600" fontFamily="pretendard" lineHeight="1.7" wordBreak="keep-all">
+        ** 2027년 1월 1일부터 새로 시작하는 자가용 설비 기준입니다. 쓰고 남은 전기를 한전에 팔 때(1,000kW 이하) 그달의 월평균 SMP로 받습니다.
       </Text>
     </Box>
   );
