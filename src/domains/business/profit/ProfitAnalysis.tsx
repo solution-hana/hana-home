@@ -1,3 +1,4 @@
+import { NEW_PLANT_CONTRACT_PRICE } from '@/domains/business/profit/hooks/useProfit';
 import { Badge, Box, Grid, Separator, Text } from '@chakra-ui/react';
 
 import { formatManUnit } from '@/shared/utils/number';
@@ -233,7 +234,7 @@ export function ProfitAnalysis(props: ProfitAnalysisProps) {
             color="gray.500"
             fontFamily="NanumSquareNeo"
           >
-            <Text as="span" fontSize="3xl" fontWeight="800" color="gray.800">{formatCountUpPrice(values.smpPrice.toFixed(2))}</Text>&nbsp;원/kWh
+            <Text as="span" fontSize="3xl" fontWeight="800" color="gray.800">{formatCountUpPrice((isNewPlant && NEW_PLANT_CONTRACT_PRICE !== null ? NEW_PLANT_CONTRACT_PRICE : values.smpPrice).toFixed(2))}</Text>&nbsp;원/kWh
           </Text>
         </Box>
       </Grid>

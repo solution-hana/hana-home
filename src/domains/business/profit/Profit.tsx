@@ -6,7 +6,7 @@ import { Box, Button, createListCollection, Flex, Grid, Heading, SimpleGrid, Tex
 import { RecMonthlyItem } from '@/types/rec';
 import { SmpDailyWeightedSummary } from '@/types/smp';
 
-import { calcProfit, NEW_PLANT_CONTRACT_PRICE } from '@/domains/business/profit/hooks/useProfit';
+import { calcProfit, NEW_PLANT_CONTRACT_PRICE, NEW_PLANT_CONTRACT_PRICE_NOTE } from '@/domains/business/profit/hooks/useProfit';
 import { ProfitConditon } from '@/domains/business/profit/ProfitConditon';
 import { ProfitAnalysis } from '@/domains/business/profit/ProfitAnalysis';
 
@@ -241,6 +241,12 @@ export default function ProfitCalculator() {
         </PageGuide>
       )}
 
+      {values.plantType === 'new' && NEW_PLANT_CONTRACT_PRICE !== null && (
+        <PageGuide title="새로 시작하는 발전소는 장기계약 기준 단가로 계산합니다">
+          <PageGuideText>{NEW_PLANT_CONTRACT_PRICE_NOTE}</PageGuideText>
+        </PageGuide>
+      )}
+
       {(values.plantType === 'existing' || (values.plantType === 'new' && NEW_PLANT_CONTRACT_PRICE !== null)) && (
       <Grid
           p={4}
@@ -273,7 +279,7 @@ export default function ProfitCalculator() {
           계산 기준은 이렇습니다. 연 수익금은 하루 발전시간 3.6시간 × 설치 용량 × 365일 × 판매 단가로 구합니다.
           판매 단가는 SMP(계통한계가격)에 REC(공급인증서) 단가와 REC 가중치를 곱한 값을 더한 것입니다.
           이 계산은 '이미 발전소가 있는 분'을 골랐을 때의 것으로, REC를 발급받는 발전소 기준입니다.
-          '새로 시작하는 분'은 현물 시세가 아니라 장기계약 기준 단가로 계산하며, 기준 단가는 확인되는 대로 넣습니다.
+          '새로 시작하는 분'은 현물 시세가 아니라 장기계약 기준 단가(참고값)로 계산하며, REC 가중치는 곱하지 않습니다.
           수익률은 연 수익금을 공사비용(설치 용량 × kW당 110만 원)으로 나눈 값입니다.
           하루 발전시간과 공사비용은 계산을 위해 넣어 둔 가정값입니다.
         </PageGuideText>
