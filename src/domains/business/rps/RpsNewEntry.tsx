@@ -1,3 +1,5 @@
+import { Text } from '@chakra-ui/react';
+
 import { PageGuide, PageGuideText } from '@/shared/components/common/PageGuide';
 
 import { NEW_PLANT_CONTRACT_PRICE } from '@/domains/business/profit/hooks/useProfit';
@@ -14,6 +16,9 @@ export default function RpsNewEntry() {
         2027년 1월 1일부터 발전사업허가를 새로 받는 곳은 REC가 나오지 않아 현물시장에 팔 수 없습니다.
         입찰에서 뽑혀야 한전과 장기 고정가격으로 계약합니다.
       </PageGuideText>
+      <Text fontSize={{ base: 'xs', md: 'sm' }} color="gray.600" wordBreak="keep-all">
+        2026년 12월 31일까지 허가를 받았다면 적용이 다를 수 있으니 문의해 주세요.
+      </Text>
       {NEW_PLANT_CONTRACT_PRICE !== null && (
         <PageGuideText>
           참고로 2026년 제1차 태양광 고정가격계약 경쟁입찰의 낙찰평균가는 {NEW_PLANT_CONTRACT_PRICE}원/kWh(SMP+1REC 기준)였습니다
