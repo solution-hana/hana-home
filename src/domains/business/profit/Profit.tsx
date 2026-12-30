@@ -139,15 +139,17 @@ export default function ProfitCalculator() {
 
   // 수익 계산 핸들러
   const handleCalculateProfit = async (address: string) => {
+    // 계산을 시작할 때 고른 쪽. 조회가 끝나기 전에 고르기가 바뀌면 결과를 넣지 않는다
+    const startedType = values.plantType;
+
     // 주소 좌표 조회
     await handleAddressToLocation(address);
 
     // 예상 수익 계산
     const result = await calcProfit(values);
 
-
     if (result) {
-      setValues((prev) => ({
+      setValues((prev) => (prev.plantType !== startedType ? prev : {
         ...prev,
         generationTime: result.generationTime ?? 0,
         rateOfReturn: result.rateOfReturn ?? 0,
@@ -216,6 +218,7 @@ export default function ProfitCalculator() {
                 borderColor={selected ? 'orange.500' : 'gray.300'}
                 bg={selected ? 'orange.50' : 'white'}
                 aria-pressed={selected}
+                disabled={isAddressToLocationPending}
                 onClick={() => setValues((prev) => ({ ...initialValues, smpPrice: prev.smpPrice, recPrice: prev.recPrice, plantType: option.value }))}
               >
                 <Text fontSize="lg" fontWeight="800" color="gray.900">{option.title}</Text>

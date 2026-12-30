@@ -53,7 +53,7 @@ export default function CompareTable(props: CompareTableProps) {
   const { type } = props;
 
   return (
-    <Box mt={12} p={12}>
+    <Box mt={12} p={{ base: 0, md: 12 }}>
       <Heading
         fontSize={{ base: '20px', md: '28px', lg: '32px' }}
         fontWeight="800"
@@ -76,9 +76,9 @@ export default function CompareTable(props: CompareTableProps) {
       </Text>
 
       {/* Header row */}
-      <Grid templateColumns="1.2fr 1fr 1.2fr" gap={2} overflow="hidden">
+      <Grid templateColumns={{ base: "1.3fr 0.8fr 1.3fr", md: "1.2fr 1fr 1.2fr" }} gap={{ base: 1, md: 2 }} overflow="hidden">
         <GridItem
-          p={5}
+          p={{ base: 2, md: 5 }}
           display="flex"
           borderRadius="xl"
           borderWidth="1px"
@@ -96,7 +96,7 @@ export default function CompareTable(props: CompareTableProps) {
         </GridItem>
 
         <GridItem
-          p={5}
+          p={{ base: 2, md: 5 }}
           display="flex"
           justifyContent="center"
           alignItems="center"
@@ -118,7 +118,7 @@ export default function CompareTable(props: CompareTableProps) {
         </GridItem>
 
         <GridItem
-          p={5}
+          p={{ base: 2, md: 5 }}
           display="flex"
           flexDirection="column"
           justifyContent="center"
@@ -143,14 +143,14 @@ export default function CompareTable(props: CompareTableProps) {
         return (
           <Grid
             key={index}
-            templateColumns="1.2fr 1fr 1.2fr"
-            gap={2}
+            templateColumns={{ base: "1.3fr 0.8fr 1.3fr", md: "1.2fr 1fr 1.2fr" }}
+            gap={{ base: 1, md: 2 }}
             mt={2}
             borderRadius="xl"
             overflow="hidden"
           >
             <GridItem
-              p={5}
+              p={{ base: 2, md: 5 }}
               display="flex"
               alignItems="center"
               flexDirection={{ base: 'column', md: 'row' }}
@@ -188,7 +188,7 @@ export default function CompareTable(props: CompareTableProps) {
             </GridItem>
 
             <GridItem
-              p={5}
+              p={{ base: 2, md: 5 }}
               display="flex"
               justifyContent="center"
               alignItems="center"
@@ -210,7 +210,7 @@ export default function CompareTable(props: CompareTableProps) {
             </GridItem>
 
             <GridItem
-              p={5}
+              p={{ base: 2, md: 5 }}
               display="flex"
               alignItems="center"
               flexDirection={{ base: 'column', md: 'row' }}

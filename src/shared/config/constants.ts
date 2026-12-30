@@ -191,7 +191,7 @@ export const FAQ_ITEMS: FAQ[] = [
   {
     id: 4,
     question: "RPS가 무엇인가요?",
-    answer: "RPS(신재생에너지 공급의무화 제도)는 태양광 설비로 생산한 전력을 판매하여 SMP(전력 판매대금)와 REC 수익을 창출하는 발전사업 방식입니다. 사업장 내 유휴부지나 건물 지붕을 활용해 전기 사용 여부와 관계없이 장기적인 수익 창출이 가능합니다.",
+    answer: "RPS(신재생에너지 공급의무화 제도)는 태양광 설비로 생산한 전력을 판매하는 발전사업과 관련된 제도입니다. 2026년 말까지 REC를 발급받은 발전소는 SMP(전력 판매대금)와 REC 수익을 얻습니다. 2027년 1월 1일부터 발전사업허가를 새로 받는 곳은 REC가 나오지 않아, 입찰을 거쳐 장기 고정가격으로 계약합니다.",
     isVisible: true,
   },
   {
@@ -203,7 +203,7 @@ export const FAQ_ITEMS: FAQ[] = [
   {
     id: 6,
     question: "REC란?",
-    answer: "태양광 발전 시 발급되는 신재생에너지 인증서로, RPS 의무가 있는 발전사에 별도로 판매하여 추가 수익 창출이 가능합니다.",
+    answer: "태양광 발전 시 발급되는 신재생에너지 공급인증서입니다. 2026년 말까지 REC를 발급받은 발전소는 RPS 의무가 있는 발전사에 판매해 추가 수익을 얻을 수 있습니다. 2027년 1월 1일부터 발전사업허가를 새로 받는 곳에는 REC가 나오지 않습니다.",
     isVisible: true,
   },
   {
@@ -250,7 +250,7 @@ export const BUSINESS_ITEMS = [
     title: "발전사업 RPS",
     subtitle: "Renewable Portfolio Standard",
     description:
-      "정부의 의무공급제도에 따라 형성된 REC 시장을 통해 태양광 발전의 수익성을 지원합니다.",
+      "태양광으로 만든 전기를 파는 발전사업입니다. 새로 허가를 받는 곳은 입찰을 거쳐 장기 고정가격으로 계약합니다.",
     image: "https://images.unsplash.com/photo-1545208942-e1c9c916524b?auto=format&fit=crop&w=1920&q=90",
     accent: "#E67E22",
     href: "/business/rps",

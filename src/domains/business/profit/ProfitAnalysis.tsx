@@ -182,7 +182,7 @@ export function ProfitAnalysis(props: ProfitAnalysisProps) {
             color="gray.500"
             fontFamily="NanumSquareNeo"
           >
-            <Text as="span" fontSize="3xl" fontWeight="800" color="gray.800">{formatCountUpPrice(values.recPrice)}</Text>&nbsp;원/kW
+            <Text as="span" fontSize="3xl" fontWeight="800" color="gray.800">{formatCountUpPrice(values.recPrice)}</Text>&nbsp;원/kWh
           </Text>
         </Box>
         </>)}
@@ -217,7 +217,7 @@ export function ProfitAnalysis(props: ProfitAnalysisProps) {
               color="white"
               fontFamily="NanumSquareNeo"
             >
-              실시간
+              {isNewPlant ? '참고값' : '실시간'}
             </Text>
           </Badge>
           <Text
