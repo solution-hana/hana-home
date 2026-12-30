@@ -79,7 +79,7 @@ export function IntroGreetings() {
             letterSpacing="-0.01em"
             lineHeight={{ base: '1.7', md: '1.8' }}
           >
-            친환경 에너지 보급과 고객님의 밝은 미래를 위해 최고의 품질과 합리적인 발전 비용으로
+            친환경 에너지 보급과 고객님의 밝은 미래를 위해 좋은 품질과 합리적인 발전 비용으로
             고객 만족을 위해 최선을 다하겠습니다.
           </Text>
         </Stack>
