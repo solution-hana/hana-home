@@ -1,6 +1,6 @@
 import { Flex } from '@chakra-ui/react';
 
-import Popup from '@/shared/components/common/Popup';
+import PopupStrip from '@/shared/components/common/PopupStrip';
 import PageLayout from '@/shared/components/layout/PageLayout';
 
 import Hero from '@/domains/home/hero';
@@ -16,7 +16,7 @@ export default function MainPage() {
   return (
     <PageLayout showSubHero={false}>
       {/* hero section */}
-      <Hero />
+      <Hero noticeCount={popups.length} />
       {/* insight section */}
       <Insight />
       {/* business section */}
@@ -26,25 +26,23 @@ export default function MainPage() {
       {/* latest columns section */}
       <LatestColumns />
 
-      {/* 팝업 — 좁은 화면에서는 wrap으로 세로 배치 */}
+      {/* 공지 — 첫 문구와 문의 단추를 가리지 않게 머리 아래 한 줄 띠로 보여 준다(화면과 같이 올라간다) */}
       {popups.length > 0 && (
         <Flex
-          position="fixed"
-          top={{ base: '88px', md: '120px' }}
-          left={{ base: 4, md: 8 }}
-          right={{ base: 4, md: 'auto' }}
+          position="absolute"
+          top={{ base: '100px', md: '124px' }}
+          left={4}
+          right={4}
+          mx="auto"
+          maxW="720px"
           zIndex={2}
-          gap={4}
-          direction="row"
-          flexWrap="wrap"
-          align="flex-start"
-          maxH={{ base: 'calc(100vh - 100px)', md: 'calc(100vh - 140px)' }}
+          gap={2}
+          direction="column"
         >
           {popups.map((popup) => (
-            <Popup
+            <PopupStrip
               key={popup.id}
               title={popup.title}
-              defaultOpen
               storageKey={`popup-${popup.id}`}
               text={popup.content ?? undefined}
               imageUrl={popup.image_url ?? undefined}
