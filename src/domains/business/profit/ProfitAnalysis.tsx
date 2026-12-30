@@ -9,6 +9,7 @@ interface ProfitAnalysisProps {
 
 export function ProfitAnalysis(props: ProfitAnalysisProps) {
   const { values } = props;
+  const isNewPlant = values.plantType === 'new';
 
   /** 숫자만 추출 후 천 단위 콤마 포맷 */
   const formatCapacityDisplay = (v: string | number): string => {
@@ -131,7 +132,8 @@ export function ProfitAnalysis(props: ProfitAnalysisProps) {
             &nbsp;만원/kW
           </Text>
         </Box>
-        {/* REC 단가 */}
+        {/* REC 단가: 이미 REC를 발급받는 발전소에만 보인다 */}
+        {!isNewPlant && (<>
         <Box
           px={4}
           py={8}
@@ -182,6 +184,7 @@ export function ProfitAnalysis(props: ProfitAnalysisProps) {
             <Text as="span" fontSize="3xl" fontWeight="800" color="gray.800">{formatCountUpPrice(values.recPrice)}</Text>&nbsp;원/kW
           </Text>
         </Box>
+        </>)}
         {/* SMP 단가 */}
         <Box
           px={4}
@@ -222,7 +225,7 @@ export function ProfitAnalysis(props: ProfitAnalysisProps) {
             color="orange.600"
             fontFamily="NanumSquareNeo"
           >
-            SMP 단가
+            {isNewPlant ? '장기계약 기준 단가' : 'SMP 단가'}
           </Text>
           <Text
             fontSize="xs"

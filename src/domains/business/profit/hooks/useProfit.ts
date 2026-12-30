@@ -1,5 +1,11 @@
 import { ProfitValues } from '@/domains/business/profit/Profit';
 
+/**
+ * 새로 시작하는 발전소의 판매 단가(원/kWh, 장기계약 기준).
+ * 1차 출처로 확인된 값만 넣는다. 확인 전에는 null 로 두며, 그동안 계산기는 이 경우의 결과를 보여 주지 않는다.
+ */
+export const NEW_PLANT_CONTRACT_PRICE: number | null = null;
+
 export const calcProfit = async (values: ProfitValues): Promise<{
   generationTime: number;
   rateOfReturn: number;
@@ -23,8 +29,15 @@ export const calcProfit = async (values: ProfitValues): Promise<{
 
   if (areaType.value !== 'land' && areaType.value !== 'building') return undefined;
 
-  const weight = calcRecWeight(areaType.value, capacity);
-  const smpRecRate = calcSmpRecRate(smpPrice, recPrice, weight);
+  let smpRecRate: number;
+  if (values.plantType === 'new') {
+    // 새로 시작하는 발전소: 현물(SMP·REC)이 아니라 장기계약 기준 단가로 계산한다. 확인된 단가가 없으면 계산하지 않는다.
+    if (NEW_PLANT_CONTRACT_PRICE === null) return undefined;
+    smpRecRate = NEW_PLANT_CONTRACT_PRICE;
+  } else {
+    const weight = calcRecWeight(areaType.value, capacity);
+    smpRecRate = calcSmpRecRate(smpPrice, recPrice, weight);
+  }
   const annualProfit = calcAnnualProfit(generationTime, smpRecRate, capacity);
   const rateOfReturn = calcRateOfReturn(annualProfit, capacity, constructionCost);
   const monthlyProfit = annualProfit / 12;
