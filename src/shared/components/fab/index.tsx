@@ -14,11 +14,12 @@ export default function FloatingActionButton() {
     <>
       <Stack
         padding={2.5}
+        alignItems="flex-end"
         zIndex={900}
         position="fixed"
         bottom={{ base: hasContactBar ? `calc(${MOBILE_CONTACT_BAR_SPACE} + 8px)` : 2, md: 4 }}
         right={{ base: 4, md: 6 }}
-        rounded="full"
+        rounded="36px"
         backgroundColor="whiteAlpha.900"
         boxShadow="0 1px 8px -4px rgba(0,0,0,0.8)"
       >

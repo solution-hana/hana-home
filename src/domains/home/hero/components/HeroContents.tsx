@@ -4,20 +4,25 @@ import { Button, Container, Heading, Stack, Text } from '@chakra-ui/react';
 
 import { Impactor } from '@/shared/components/common/Impactor';
 
+import HeroEntries from './HeroEntries';
+
 export default function HeroContents() {
   const navigate = useNavigate();
   return (
       <Container
         maxW='container.xl'
-        height='100%'
+        minH='100vh'
+        pt={{ base: '160px', md: '184px' }}
+        pb={{ base: '80px', md: '56px' }}
         position='relative'
         zIndex='1'
         display='flex'
-        alignItems='center'
+        alignItems={{ base: 'flex-start', md: 'center' }}
         justifyContent='center'
       >
         <Stack
-          maxW='600px'
+          w='full'
+          maxW='920px'
           align='center'
           cursor='default'
           textAlign='center'
@@ -25,45 +30,41 @@ export default function HeroContents() {
           <Impactor direction='bottom'>
             <Heading
               as='h1'
-              mb={8}
+              mb={{ base: 3, md: 6 }}
               color="white"
               fontWeight="700"
               lineHeight="1.35"
               textAlign="center"
               wordBreak="keep-all"
               fontFamily="Pretendard"
-              letterSpacing="0.025em"
+              letterSpacing="0.01em"
               overflowWrap="break-word"
               textShadow="1px 1px 2px rgba(0,0,0,0.2)"
-              fontSize={{ base: "28px", sm: "32px", md: "48px", lg: "56px" }}
+              fontSize={{ base: "26px", sm: "30px", md: "44px", lg: "50px" }}
             >
-              <Text as='span' color="#66CC55">지속가능한</Text>&nbsp;
-              <Text as='span' color="#66CC55">에너지</Text><br />
-              선택이 아닌&nbsp;<Text as='span' color="white">경쟁력</Text>입니다.
+              <Text as='span' color="#66CC55">공장·축사·주택 지붕</Text>과 땅에<br />
+              태양광을 설계하고 시공합니다.
             </Heading>
           </Impactor>
-          
           <Impactor direction='bottom' delay={1}>
             <Text
-              mb={8}
+              mb={{ base: 4, md: 7 }}
               color="white"
-              fontWeight="700"
-              lineHeight="1.35"
+              fontWeight="600"
+              lineHeight="1.5"
               textAlign="center"
               wordBreak="keep-all"
-              letterSpacing="0.05em"
               fontFamily="Pretendard"
               overflowWrap="break-word"
               textShadow="1px 1px 2px rgba(0,0,0,0.2)"
-              fontSize={{ base: "16px", sm: "18px", md: "20px", lg: "24px" }}
+              fontSize={{ base: "15px", sm: "16px", md: "19px", lg: "21px" }}
             >
-              <Text as='span' color="#F97316">㈜</Text><Text as='span' color="#FF7A00">하나솔루션</Text>은 기술과 신뢰를 기반으로 
-              <br />지속 가능한 전력 가치를 함께 설계합니다.
+              상담부터 인허가, 시공까지 한 곳에서 진행합니다.
+              <br />전국 어디든 상담합니다.
             </Text>
           </Impactor>
-          
           <Impactor direction='bottom' delay={1.3}>
-            <Stack direction={{ base: 'column', sm: 'row' }} gap={4} align='center' justify='center'>
+            <Stack direction={{ base: 'column', sm: 'row' }} gap={4} align='center' justify='center' mb={{ base: 5, md: 10 }}>
               <Button
                 px={12}
                 py={6}
@@ -87,6 +88,9 @@ export default function HeroContents() {
                 견적문의
               </Button>
             </Stack>
+          </Impactor>
+          <Impactor direction='bottom' delay={1.6}>
+            <HeroEntries />
           </Impactor>
         </Stack>
       </Container>

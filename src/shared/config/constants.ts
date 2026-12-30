@@ -274,14 +274,16 @@ import tiktok from '@/assets/images/social/tiktok.png';
 import youtube from '@/assets/images/social/youtube.png';
 
 // Floating Action Button
+// 「영상·소식」 단추를 펼치면 나오는 우리 채널(보이는 순서 그대로)
 export const PROMOTION_NAV_LINKS = [
-  { name: '유튜브', image: youtube, url: COMPANY_YOUTUBE_URL },
-  { name: '틱톡', image: tiktok, url: COMPANY_TIKTOK_URL },
   { name: '블로그', image: blog, url: COMPANY_NAVER_BLOG_URL },
-  { name: '카카오톡', image: kakao, url: COMPANY_KAKAO_CHAT_URL },
-  { name: '스레드', image: thread, url: COMPANY_THREAD_URL },
+  { name: '유튜브', image: youtube, url: COMPANY_YOUTUBE_URL },
   { name: '인스타그램', image: instagram, url: COMPANY_INSTAGRAM_URL },
+  { name: '틱톡', image: tiktok, url: COMPANY_TIKTOK_URL },
+  { name: '스레드', image: thread, url: COMPANY_THREAD_URL },
 ];
+// 카톡 상담: 휴대폰은 아래 상담 줄에 있으므로 PC 화면의 펼침 목록에만 넣는다
+export const PROMOTION_KAKAO_LINK = { name: '카카오톡', image: kakao, url: COMPANY_KAKAO_CHAT_URL };
 
 // Supabase
 export const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;

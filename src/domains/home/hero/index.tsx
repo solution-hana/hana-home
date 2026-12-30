@@ -8,7 +8,7 @@ export default function Hero() {
     <Box
       position='relative'
       w='100%'
-      h='100vh'
+      minH='100vh'
       overflow='hidden'
       _before={{
         content: '""',
