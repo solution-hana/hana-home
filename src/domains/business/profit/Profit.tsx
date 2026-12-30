@@ -79,8 +79,8 @@ const initialValues: ProfitValues = {
 }
 
 const PLANT_TYPE_OPTIONS: { value: Exclude<PlantType, null>; title: string; desc: string }[] = [
-  { value: 'new', title: '새로 시작하는 분', desc: '앞으로 발전소를 지으려는 분. 장기계약 기준 단가로 계산합니다.' },
-  { value: 'existing', title: '이미 발전소가 있는 분', desc: '2026년 말까지 REC를 발급받은 발전소. SMP와 REC 현물 시세로 계산합니다.' },
+  { value: 'new', title: '새로 시작하는 분', desc: '2027년 1월 1일부터 허가를 새로 받아 발전소를 지으려는 분. 장기계약 기준 단가로 계산합니다.' },
+  { value: 'existing', title: '이미 발전소가 있는 분', desc: '2026년 말까지 REC를 발급받은 발전소. SMP와 REC 현물 시세로 계산합니다. 고정가격계약을 맺은 발전소는 계약서의 단가로 보세요.' },
 ];
 
 export default function ProfitCalculator() {
@@ -268,6 +268,12 @@ export default function ProfitCalculator() {
             <ProfitAnalysis values={values} />
           </Impactor>
         </Grid>
+      )}
+
+      {values.plantType !== null && (
+        <Text px={{ base: 6, md: 8 }} fontSize={{ base: 'xs', md: 'sm' }} color="gray.600" wordBreak="keep-all">
+          ※ 결과는 하루 발전시간을 3.6시간으로 가정한 값이며, 세금과 비용을 빼기 전입니다.
+        </Text>
       )}
 
       <PageGuide title="이 계산기가 계산하는 방법">

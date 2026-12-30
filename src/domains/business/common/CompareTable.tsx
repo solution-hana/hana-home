@@ -254,7 +254,7 @@ export default function CompareTable(props: CompareTableProps) {
         * '기존'은 {REC_BASIS_NOTE}입니다. {REC_2027_TEXT}
       </Text>
       <Text mt={2} fontSize={{ base: 'xs', md: 'sm' }} color="gray.600" fontFamily="pretendard" lineHeight="1.7" wordBreak="keep-all">
-        ** 2027년 1월 1일 뒤 새로 시작하는 자가용 설비 기준입니다. 쓰고 남은 전기를 한전에 팔 때(1,000kW 이하) 그달의 월평균 SMP로 받습니다.
+        ** 2027년 1월 1일부터 새로 시작하는 자가용 설비 기준입니다. 쓰고 남은 전기를 한전에 팔 때(1,000kW 이하) 그달의 월평균 SMP로 받습니다.
       </Text>
     </Box>
   );
