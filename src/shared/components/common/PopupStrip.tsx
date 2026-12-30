@@ -12,6 +12,8 @@ interface PopupStripProps {
   link?: string;
   /** '오늘 하루 보지 않기' localStorage 키 (기존 팝업과 같은 키를 쓴다) */
   storageKey: string;
+  /** 오늘 하루 닫았을 때 알린다(첫 화면이 띠 수를 다시 세는 데 쓴다) */
+  onClosed?: () => void;
 }
 
 /**
@@ -20,7 +22,7 @@ interface PopupStripProps {
  * - '보기': 이동할 주소가 있으면 그 주소로 가고, 없으면 원래 팝업 내용을 띠 아래에 펼친다.
  * - '오늘 닫기': 오늘 하루 보이지 않는다.
  */
-export default function PopupStrip({ title, text, imageUrl, link, storageKey }: PopupStripProps) {
+export default function PopupStrip({ title, text, imageUrl, link, storageKey, onClosed }: PopupStripProps) {
   const [visible, setVisible] = useState(() => !isPopupHiddenForToday(storageKey));
   const [expanded, setExpanded] = useState(false);
 
@@ -36,6 +38,7 @@ export default function PopupStrip({ title, text, imageUrl, link, storageKey }: 
   const handleClose = () => {
     hidePopupForToday(storageKey);
     setVisible(false);
+    onClosed?.();
   };
 
   const viewStyle = {
@@ -120,7 +123,10 @@ export default function PopupStrip({ title, text, imageUrl, link, storageKey }: 
               if (open) return;
               setExpanded(false);
               // 펼친 공지에서 '오늘 하루 보지 않기'를 눌렀으면 띠도 같이 닫는다
-              if (isPopupHiddenForToday(storageKey)) setVisible(false);
+              if (isPopupHiddenForToday(storageKey)) {
+                setVisible(false);
+                onClosed?.();
+              }
             }}
             storageKey={storageKey}
           />

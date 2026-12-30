@@ -11,9 +11,10 @@ import { ScrollTopButton } from './ScrollTopButton';
 const FAB_RESERVED_HEIGHT = 196; // 아래 상담 줄 + 여백 + 닫힌 단추 묶음 높이
 const isCoveringEntriesAtTop = () => {
   if (!window.matchMedia('(max-width: 767px)').matches || window.scrollY >= 24) return false;
-  const entries = document.querySelector('[data-hero-entries]');
-  if (!entries) return false;
-  return entries.getBoundingClientRect().bottom > window.innerHeight - FAB_RESERVED_HEIGHT;
+  const rect = document.querySelector('[data-hero-entries]')?.getBoundingClientRect();
+  // 입구 칸이 아직 그려지지 않았으면(없거나 높이 0) 감춘 채로 기다린다. 잠깐 보였다 사라지지 않게 한다
+  if (!rect || rect.height === 0) return true;
+  return rect.bottom > window.innerHeight - FAB_RESERVED_HEIGHT;
 };
 const subscribeViewport = (onChange: () => void) => {
   window.addEventListener('scroll', onChange, { passive: true });

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Flex } from '@chakra-ui/react';
 
 import PopupStrip from '@/shared/components/common/PopupStrip';
@@ -9,9 +10,14 @@ import Business from '@/domains/home/business';
 import Portfolio from '@/domains/home/portfolio';
 import LatestColumns from '@/domains/home/column';
 import { useActivePopups } from '@/shared/hooks/usePopup';
+import { isPopupHiddenForToday } from '@/shared/utils/storage';
 
 export default function MainPage() {
-  const { data: popups = [] } = useActivePopups();
+  const { data: allPopups = [] } = useActivePopups();
+  // 띠를 닫을 때마다 다시 세기 위한 값(닫은 공지는 자리도 차지하지 않게 한다)
+  const [, setClosedTick] = useState(0);
+  // '오늘 닫기'를 누른 공지는 세지도, 그리지도 않는다
+  const popups = allPopups.filter((popup) => !isPopupHiddenForToday(`popup-${popup.id}`));
 
   return (
     <PageLayout showSubHero={false}>
@@ -44,6 +50,7 @@ export default function MainPage() {
               key={popup.id}
               title={popup.title}
               storageKey={`popup-${popup.id}`}
+              onClosed={() => setClosedTick((tick) => tick + 1)}
               text={popup.content ?? undefined}
               imageUrl={popup.image_url ?? undefined}
               link={popup.link_url ?? undefined}
