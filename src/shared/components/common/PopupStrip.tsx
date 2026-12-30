@@ -67,7 +67,7 @@ export default function PopupStrip({ title, text, imageUrl, link, storageKey }: 
         fontFamily="Pretendard"
         boxShadow="0 2px 8px rgba(0,0,0,0.25)"
       >
-        <Text flex="1" minW={0} fontSize={{ base: '13px', md: '14px' }} fontWeight="600" lineClamp={1}>
+        <Text flex="1" minW={0} fontSize={{ base: '13px', md: '14px' }} fontWeight="600" lineHeight="1.35" py={1.5} lineClamp={{ base: 2, md: 1 }} wordBreak="keep-all">
           <Text as="span" color="#FFB347" fontWeight="700">{title}</Text>
           {summary ? ` · ${summary}` : ''}
         </Text>
