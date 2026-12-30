@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Box, Heading, Stack, Text } from '@chakra-ui/react';
 
 import RpsHeader from '@/domains/business/rps/RpsHeader';
+import RpsNewEntry from '@/domains/business/rps/RpsNewEntry';
 import RpsExample from '@/domains/business/rps/RpsExample';
 import RpsContents from '@/domains/business/rps/RpsContents';
 import CompareTable from '@/domains/business/common/CompareTable';
@@ -38,7 +39,22 @@ export default function Rps() {
     >
       <RpsHeader />
 
+      {/* 새로 시작하는 분께 먼저: 장기 고정가격 계약 */}
+      <Box mb={6}>
+        <RpsNewEntry />
+      </Box>
+
       <RecNotice2027 />
+
+      {/* 아래부터는 이미 REC를 발급받은 발전소의 이야기 */}
+      <Stack gap={2} mt={12} px={{ base: 4, md: 8 }}>
+        <Heading as="h2" fontSize={{ base: '2xl', md: '3xl' }} fontWeight="700" wordBreak="keep-all">
+          이미 REC를 발급받은 발전소의 수익 구조
+        </Heading>
+        <Text fontSize={{ base: 'sm', md: 'md' }} color="gray.600" wordBreak="keep-all">
+          아래 내용은 {REC_BASIS_NOTE}입니다. 새로 시작하는 발전소에는 해당하지 않습니다.
+        </Text>
+      </Stack>
 
       <RpsContents />
 
