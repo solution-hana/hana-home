@@ -84,9 +84,9 @@ export default function SolarHomeHero() {
           flexWrap="wrap"
         >
           {[
-            { num: '120만', label: '연간 최대 절감 금액' },
-            { num: '25년', label: '출력 보증 기간' },
-            { num: '12년', label: '무상 A/S 서비스' },
+            { num: '113만', label: '연간 절감액(월 700kWh 계산 예시)' },
+            { num: '25년', label: '모듈 출력 보증(제조사 기준)' },
+            { num: '12년', label: '모듈 제품 보증(제조사 기준)' },
           ].map((item) => (
             <Box
               key={item.label}
@@ -124,7 +124,7 @@ export default function SolarHomeHero() {
             mb={8}
             letterSpacing="0.05em"
           >
-            ※ 설치 제품의 제조사 및 사양에 따라 보증 기간과 A/S 조건이 일부 달라질 수 있습니다.
+            ※ 모듈 보증 기간과 조건은 제조사 보증서에 적힌 대로입니다. 제조사와 제품에 따라 다를 수 있습니다.
           </Text>
         </Box>
 
