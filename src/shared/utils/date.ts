@@ -20,3 +20,15 @@ export function formatDateToKorean(date: string | Date): string {
 
   return `${y}.${m}.${day}`;
 }
+
+/**
+ * 글 카드에 보일 날짜. 고친 날이 게시일보다 늦은 글만 '최종 수정'을 붙여 고친 날을 보여 준다.
+ *
+ * @param publishedAt - 게시일
+ * @param modifiedAt - 본문을 실제로 고친 날(없으면 비움)
+ */
+export function formatPostDate(publishedAt: string, modifiedAt?: string): string {
+  return modifiedAt && modifiedAt > publishedAt
+    ? `최종 수정 ${formatDateToKorean(modifiedAt)}`
+    : formatDateToKorean(publishedAt);
+}
