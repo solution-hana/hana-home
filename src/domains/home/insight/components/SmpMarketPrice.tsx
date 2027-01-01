@@ -70,12 +70,14 @@ export function SmpMarketPrice(props: SmpMarketPriceProps) {
   const isNegative = priceDiff < 0;
 
   return (
-    <Stack>
+    <Stack height='100%'>
       <Card.Root
         px={2}
         py={6}
         shadow='xs'
         width='100%'
+        height='100%'
+        justifyContent='center'
         variant='outline'
         overflow='hidden'
         borderRadius='xl'
@@ -94,7 +96,7 @@ export function SmpMarketPrice(props: SmpMarketPriceProps) {
           </Flex>
         </Card.Header>
 
-        <Card.Body py={4}>
+        <Card.Body py={4} flex='0 0 auto'>
           <Stack gap={4}>
             <Flex justify='center' align='baseline' gap={3}>
               <Text

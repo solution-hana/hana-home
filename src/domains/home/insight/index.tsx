@@ -195,12 +195,12 @@ export default function Insight() {
             flexWrap='nowrap'
           >
             <Box flex={isDesktop ? 1 : undefined} minWidth={0} width={isDesktop ? undefined : '100%'}>
-              <Impactor direction="bottom" once>
+              <Impactor direction="bottom" once isFullHeight>
                 <SmpMarketPrice region={region} latestSmpData={latestSmpData!} previousSmpData={previousSmpData!} />
               </Impactor>
             </Box>
             <Box flex={isDesktop ? 2 : undefined} minWidth={0} width={isDesktop ? undefined : '100%'}>
-              <Impactor direction="bottom" once delay={1}>
+              <Impactor direction="bottom" once delay={1} isFullHeight>
                 <SmpWeeklyChart region={region} data={weeklySmpData!} />
               </Impactor>
             </Box>
