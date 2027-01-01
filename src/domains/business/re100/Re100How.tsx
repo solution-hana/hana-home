@@ -121,7 +121,7 @@ export default function Re100How() {
             transform={isView ? "translateY(0)" : "translateY(20px)"}
             transition="all 1.2s ease"
           >
-            한국에서는 기후에너지환경부와 한국에너지공단이 운영하는 K-RE100 제도를 통해 기업의 재생에너지 사용을 인정합니다.<br />
+            한국에서는 기후에너지환경부 고시에 따른 「재생에너지 사용 확인」 제도로 기업의 재생에너지 사용을 인정합니다.<br />
             기업은 다양한 방식으로 재생에너지 사용 실적을 인정받을 수 있습니다.
           </Text>
         </Flex>
