@@ -2,10 +2,11 @@ import { useState } from 'react';
 
 import { Box, Button, Checkbox, Field, Flex, Input, Text } from '@chakra-ui/react';
 
+import { COMPANY_PHONE_NUMBER } from '@/shared/config/constants';
 import { useMinSubmitTime } from '@/shared/hooks/useMinSubmitTime';
 import { countLead } from '@/shared/utils/leadCounter';
 import { trackNaverAdConversion } from '@/shared/utils/naverAd';
-import { formatPhoneNumberInput, isValidPhoneNumber } from '@/shared/utils/validation';
+import { formatPhoneNumberInput, hasLotNumber, isValidPhoneNumber } from '@/shared/utils/validation';
 
 import { useSendInquiry } from '@/domains/support/hooks/useInquiry';
 
@@ -16,7 +17,7 @@ type Place = (typeof PLACES)[number];
 
 interface QuickValues {
   phone: string;
-  region: string;
+  address: string;
   place: Place | '';
   robot: string;
   agreement: boolean;
@@ -24,7 +25,7 @@ interface QuickValues {
 
 const initialValues: QuickValues = {
   phone: '',
-  region: '',
+  address: '',
   place: '',
   robot: '',
   agreement: false,
@@ -49,7 +50,8 @@ const labelStyle = {
 } as const;
 
 /**
- * 간단 문의: 연락처 · 지역(시·군) · 설치 장소(지붕/땅) + 동의만 받는다. 나머지는 상담 때 묻는다.
+ * 간단 문의: 연락처 · 설치할 곳 주소(번지까지) · 설치 장소(지붕/땅) + 동의만 받는다. 나머지는 상담 때 묻는다.
+ * - 주소는 번지까지 받아야 지붕과 땅을 미리 확인할 수 있다(대표 지시 2026-12-28). 시·군만 적으면 접수하지 않는다.
  * - 접수 메일은 긴 양식과 같은 길로 보낸다(제목·표시만 '간단 문의').
  * - 집계는 긴 양식과 같은 'lead' 한 건이다. 유입경로 칸이 없어 route 는 빈 값으로 들어간다.
  */
@@ -74,7 +76,8 @@ export default function QuickInquiryForm() {
     let message = '';
     if (!values.phone.trim()) message = '연락처를 입력해 주세요.';
     else if (!isValidPhoneNumber(values.phone)) message = '연락처 형식이 올바르지 않습니다. (예: 010-1234-5678, 집 전화·대표번호도 됩니다)';
-    else if (!values.region.trim()) message = '설치 지역(시·군)을 입력해 주세요.';
+    else if (!values.address.trim()) message = '설치할 곳의 지번 주소를 입력해 주세요.';
+    else if (!hasLotNumber(values.address)) message = `설치할 곳의 주소를 번지까지 적어 주세요. (예: 충남 논산시 ○○면 ○○리 123-4)\n주소를 모르시면 ${COMPANY_PHONE_NUMBER}로 전화해 주세요.`;
     else if (!values.place) message = '설치 장소를 선택해 주세요.';
     else if (!values.agreement) message = '개인정보 수집 및 이용에 동의해 주세요.';
 
@@ -88,7 +91,7 @@ export default function QuickInquiryForm() {
         quick: true,
         name: '',
         phone: values.phone,
-        address: values.region.trim(),
+        address: values.address.trim(),
         content: `설치 장소: ${values.place}`,
         visitRoute: '',
         robot: '',
@@ -96,9 +99,9 @@ export default function QuickInquiryForm() {
       },
       {
         onSuccess: () => {
-          // 네이버 검색광고 전환(신청완료): 접수가 실제로 성공한 때에만 보낸다. 입력한 연락처·지역은 보내지 않는다.
+          // 네이버 검색광고 전환(신청완료): 접수가 실제로 성공한 때에만 보낸다. 입력한 연락처·주소는 보내지 않는다.
           void trackNaverAdConversion('lead');
-          // 문의 건수 집계: 건수만 보낸다. 연락처·지역·설치 장소는 보내지 않는다.
+          // 문의 건수 집계: 건수만 보낸다. 연락처·주소·설치 장소는 보내지 않는다.
           countLead('lead');
           alert('문의가 접수되었습니다. 담당자가 연락드리겠습니다.');
           setValues(initialValues);
@@ -141,15 +144,19 @@ export default function QuickInquiryForm() {
       </Field.Root>
 
       <Field.Root>
-        <Field.Label {...labelStyle}>설치 지역 (시·군)</Field.Label>
+        <Field.Label {...labelStyle}>설치할 곳 지번 주소</Field.Label>
         <Input
-          name="region"
-          maxLength={30}
-          value={values.region}
-          placeholder="예) 충남 논산시"
-          onChange={(e) => update('region', e.target.value)}
+          name="address"
+          maxLength={100}
+          autoComplete="off"
+          value={values.address}
+          placeholder="예) 충남 논산시 ○○면 ○○리 123-4"
+          onChange={(e) => update('address', e.target.value)}
           {...inputStyle}
         />
+        <Field.HelperText ms={1} fontSize="sm" color="gray.600">
+          번지까지 있어야 지붕이나 땅을 확인할 수 있습니다. 지번을 모르시면 도로명 주소를 적어 주세요.
+        </Field.HelperText>
       </Field.Root>
 
       <Box as="fieldset" border="none" p={0} m={0}>

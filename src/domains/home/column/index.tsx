@@ -23,7 +23,7 @@ export default function LatestColumns() {
           </Box>
           <Flex alignItems="center" justifyContent="space-between" gap={4} px={1} flexWrap="wrap">
             <Text fontSize={{ base: 'lg', md: 'xl' }} fontWeight="medium" color="gray.500" wordBreak="keep-all">
-              새로 올라온 글입니다. 설치 전에 많이 묻는 질문을 쉽게 풀어 드립니다.
+              새로 올라오거나 내용을 고친 글입니다. 설치 전에 많이 묻는 질문을 쉽게 풀어 드립니다.
             </Text>
             <Link asChild fontSize="md" fontWeight="bold" color="orange.600" textDecoration="underline">
               <RouterLink to="/promotion/column">전체 글 보기</RouterLink>

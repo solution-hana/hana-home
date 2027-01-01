@@ -21,7 +21,7 @@ export interface Inquiry {
   content?: string;
   visitRoute: string;
   agreement: boolean;
-  /** 간단 문의(연락처·지역·설치 장소 3칸)로 접수된 건 */
+  /** 간단 문의(연락처·주소·설치 장소 3칸)로 접수된 건 */
   quick?: boolean;
 }
 
