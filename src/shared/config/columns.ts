@@ -2483,7 +2483,7 @@ export const COLUMNS: Column[] = [
         ordered: true,
         items: [
           ['이미 접속을 신청했다면, 접속 용량과 이용 시기가 확보된 상태인지 한전에 확인합니다.'],
-          ['새로 사업을 준비한다면 계약시장, 500kW 이하 별도 계약시장, PPA 가운데 어디에 해당하는지 먼저 정합니다. 500kW 이하 별도 계약시장은 입찰 공고가 나왔는지도 함께 확인합니다. 12월 발표의 나머지 내용은', { link: '접속권 개편 뉴스', to: '/promotion/news/grid-connection-right-contract-market-award-2027' }, '에 정리했습니다.'],
+          ['새로 사업을 준비한다면 계약시장, 500kW 이하 별도 계약시장, PPA 가운데 어디에 해당하는지 먼저 정합니다. 500kW 이하 별도 계약시장은 입찰 공고가 나왔는지도 함께 확인합니다. 12월 발표의 나머지 내용은 ', { link: '접속권 개편 뉴스', to: '/promotion/news/grid-connection-right-contract-market-award-2027' }, '에 정리했습니다.'],
           ['변전소별 여유 용량과 망 보강 계획, 신청 방법 등 세부 사항은 한전온(online.kepco.kr)에서 확인할 수 있다고 정부는 밝혔습니다.'],
         ],
       },
