@@ -7,6 +7,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- 1.7.0 공개 때 빠진 2027년 1월 1일 글 두 편을 다시 넣음: 칼럼 `solar-development-permit-roof-ground`, 뉴스 `grid-connection-right-contract-market-award-2027` (내용은 PR #181과 같음)
+
 ## [1.7.0] - 2026-12-31
 
 ### Added
