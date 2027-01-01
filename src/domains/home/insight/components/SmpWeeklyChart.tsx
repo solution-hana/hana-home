@@ -54,10 +54,11 @@ export function SmpWeeklyChart(props: SmpWeeklyChartProps) {
   const parsedData = useMemo(() => parseSmpData(data, region), [data, region]);
 
   return (
-    <Stack>
+    <Stack height="100%">
       <Card.Root
         shadow="xs"
         width="100%"
+        height="100%"
         variant="outline"
         overflow="hidden"
         borderRadius="xl"

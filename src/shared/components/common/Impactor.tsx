@@ -8,6 +8,7 @@ interface ImpactorProps {
   delay?: number;
   children: React.ReactNode;
   direction?: 'left' | 'right' | 'top' | 'bottom';
+  isFullHeight?: boolean; // 나란히 놓인 카드끼리 높이를 맞출 때 부모 높이를 그대로 물려준다
 }
 
 export function Impactor(props: ImpactorProps) {
@@ -54,8 +55,9 @@ export function Impactor(props: ImpactorProps) {
   }
 
   return (
-    <div ref={ref}>
+    <div ref={ref} style={props.isFullHeight ? { height: '100%' } : undefined}>
       <Presence
+        height={props.isFullHeight ? '100%' : undefined}
         present={isView}
         animationName={{
           _open: `${animationStart()}, fade-in`,
