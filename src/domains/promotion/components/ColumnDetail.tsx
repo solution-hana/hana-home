@@ -1,15 +1,17 @@
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, Navigate, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 
 import { Box, Button, Flex, Heading, Link, Stack, Table, Text } from '@chakra-ui/react';
 
 import type { ColumnBlock, ColumnInline } from '@/types/column';
 
-import { findColumn } from '@/shared/config/columns';
+import { findColumn, getRelatedColumns } from '@/shared/config/columns';
 import { formatDateToKorean } from '@/shared/utils/date';
 import FooterSupport from '@/shared/components/footer/FooterSupport';
+import ColumnLinkList from '@/shared/components/common/ColumnLinkList';
 
 const BODY_FONT_SIZE = { base: '17px', md: '18px' };
+const RELATED_COLUMN_COUNT = 3;
 
 interface ColumnDetailProps {
   slug: string;
@@ -24,6 +26,7 @@ export default function ColumnDetail(props: ColumnDetailProps) {
     return <Navigate to="/promotion/column" replace />;
   }
 
+  const relatedColumns = getRelatedColumns(column.slug, RELATED_COLUMN_COUNT);
   const modifiedAt = column.modifiedAt && column.modifiedAt !== column.publishedAt ? column.modifiedAt : undefined;
 
   return (
@@ -112,6 +115,15 @@ export default function ColumnDetail(props: ColumnDetailProps) {
         </Box>
       )}
 
+      {relatedColumns.length > 0 && (
+        <Box as="section">
+          <Heading as="h2" fontSize={{ base: '18px', md: '20px' }} fontWeight="bold" color="gray.800" mb={3}>
+            함께 볼 글
+          </Heading>
+          <ColumnLinkList columns={relatedColumns} titleAs="h3" />
+        </Box>
+      )}
+
       <Flex gap={3} direction={{ base: 'column', sm: 'row' }} justifyContent="center">
         <Button
           size="lg"
@@ -151,11 +163,21 @@ function InlineText(props: { parts: ColumnInline[] }) {
 
   return (
     <>
-      {parts.map((part, index) =>
-        typeof part === 'string'
-          ? part
-          : <Text as="strong" key={index} fontWeight="bold" color="gray.800">{part.strong}</Text>,
-      )}
+      {parts.map((part, index) => {
+        if (typeof part === 'string') {
+          return part;
+        }
+
+        if ('link' in part) {
+          return (
+            <Link asChild key={index} color="blue.600" textDecoration="underline">
+              <RouterLink to={part.to}>{part.link}</RouterLink>
+            </Link>
+          );
+        }
+
+        return <Text as="strong" key={index} fontWeight="bold" color="gray.800">{part.strong}</Text>;
+      })}
     </>
   );
 }
@@ -224,26 +246,51 @@ function ColumnBlockView(props: { block: ColumnBlock }) {
             </Table.Body>
           </Table.Root>
 
-          {/* 좁은 화면: 가로 스크롤 없이 항목별 카드로 쌓는다 */}
-          <Stack hideFrom="md" gap={3}>
-            {block.rows.map((row) => (
-              <Box key={row[0]} borderWidth="1px" borderColor="gray.200" borderRadius="md" overflow="hidden">
-                <Text bg="gray.800" color="white" fontWeight="bold" fontSize={BODY_FONT_SIZE} px={4} py={2}>
-                  {row[0]}
-                </Text>
-                {row.slice(1).map((cell, index) => (
-                  <Box key={index} px={4} py={3} borderTopWidth={index === 0 ? 0 : '1px'} borderColor="gray.100">
-                    <Text fontSize="md" fontWeight="bold" color="orange.600">
-                      {block.headers[index + 1]}
-                    </Text>
-                    <Text fontSize={BODY_FONT_SIZE} lineHeight="1.7" wordBreak="keep-all">
-                      {cell}
-                    </Text>
-                  </Box>
+          {/* 좁은 화면: 가로 스크롤 없이 항목별 카드로 쌓는다. compact 표는 칸이 좁아 표 그대로 보여 준다 */}
+          {block.compact ? (
+            <Table.Root hideFrom="md" size="sm" variant="outline" fontSize="md">
+              <Table.Header>
+                <Table.Row bg="gray.800">
+                  {block.headers.map((header) => (
+                    <Table.ColumnHeader key={header} color="white" fontWeight="bold" fontSize="md">
+                      {header}
+                    </Table.ColumnHeader>
+                  ))}
+                </Table.Row>
+              </Table.Header>
+              <Table.Body>
+                {block.rows.map((row) => (
+                  <Table.Row key={row[0]}>
+                    {row.map((cell, index) => (
+                      <Table.Cell key={index} fontWeight={index === 0 ? 'bold' : 'normal'} color="gray.700">
+                        {cell}
+                      </Table.Cell>
+                    ))}
+                  </Table.Row>
                 ))}
-              </Box>
-            ))}
-          </Stack>
+              </Table.Body>
+            </Table.Root>
+          ) : (
+            <Stack hideFrom="md" gap={3}>
+              {block.rows.map((row) => (
+                <Box key={row[0]} borderWidth="1px" borderColor="gray.200" borderRadius="md" overflow="hidden">
+                  <Text bg="gray.800" color="white" fontWeight="bold" fontSize={BODY_FONT_SIZE} px={4} py={2}>
+                    {row[0]}
+                  </Text>
+                  {row.slice(1).map((cell, index) => (
+                    <Box key={index} px={4} py={3} borderTopWidth={index === 0 ? 0 : '1px'} borderColor="gray.100">
+                      <Text fontSize="md" fontWeight="bold" color="orange.600">
+                        {block.headers[index + 1]}
+                      </Text>
+                      <Text fontSize={BODY_FONT_SIZE} lineHeight="1.7" wordBreak="keep-all">
+                        {cell}
+                      </Text>
+                    </Box>
+                  ))}
+                </Box>
+              ))}
+            </Stack>
+          )}
         </>
       );
 
@@ -275,7 +322,7 @@ function ColumnBlockView(props: { block: ColumnBlock }) {
                   Q. {item.question}
                 </Text>
                 <Text fontSize={BODY_FONT_SIZE} lineHeight="1.8" wordBreak="keep-all">
-                  A. {item.answer}
+                  A. {typeof item.answer === 'string' ? item.answer : <InlineText parts={item.answer} />}
                 </Text>
               </Box>
             ))}

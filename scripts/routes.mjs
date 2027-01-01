@@ -29,6 +29,13 @@ export const CONTENT_ROUTES = [
   '/promotion/social-contribution',
   // 태양광 정보 상세 경로는 src/shared/config/columns.ts 의 slug와 일치해야 한다
   '/promotion/column',
+  '/promotion/column/solar-development-permit-roof-ground',
+  '/promotion/column/solar-generation-business-license',
+  '/promotion/column/solar-periodic-inspection-cycle',
+  '/promotion/column/agrivoltaic-solar-permit-requirements',
+  '/promotion/column/industrial-regional-tariff-factory-roof-solar-savings',
+  '/promotion/column/livestock-barn-roof-solar-requirements',
+  '/promotion/column/what-is-solar-net-metering',
   '/promotion/column/rps-facility-confirmation-deadline',
   '/promotion/column/contract-market-2027-solar-bidding-rounds-transition',
   '/promotion/column/solar-fixed-price-bid-2026-round2-briefing-qa',
@@ -67,6 +74,10 @@ export const CONTENT_ROUTES = [
 
   // 태양광 뉴스 상세 경로는 src/shared/config/news.ts 의 slug와 일치해야 한다
   '/promotion/news',
+  '/promotion/news/grid-connection-right-contract-market-award-2027',
+  '/promotion/news/grid-reliability-standard-spring-autumn-plan-2026',
+  '/promotion/news/rooftop-solar-fall-accident-white-paper-2026',
+  '/promotion/news/rps-guideline-amendment-spot-conversion-contract-2026',
   '/promotion/news/sunlight-income-village-residents-meeting-2026',
   '/promotion/news/industrial-regional-electricity-tariff-2027',
   '/promotion/news/sunchang-sunlight-income-village-site-meeting-2026',
@@ -94,7 +105,7 @@ export const SITEMAP_EXCLUDE = ['/googlec6f6252f97816075', '/call'];
 
 // 글이 아닌 일반 페이지의 sitemap lastmod. 일반 페이지 내용을 바꾼 날에 고쳐 적는다.
 // (적지 않으면 플러그인이 모든 주소에 빌드 시각을 찍어 lastmod 가 전부 같아진다)
-export const STATIC_LASTMOD = '2026-12-23';
+export const STATIC_LASTMOD = '2026-12-30';
 
 // 태양광 정보·뉴스 글의 slug 별 게시일(publishedAt)을 설정 파일에서 읽는다
 function readPublishedDates(file) {

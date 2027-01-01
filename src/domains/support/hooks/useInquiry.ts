@@ -22,7 +22,6 @@ const escapeHtml = (value: string) => {
 const createInquiryFrom = (inquiry: Inquiry) => {
   const title = inquiry.quick ? '간단 문의' : '견적 문의';
   const name = inquiry.quick ? '(간단 문의 — 이름은 상담 때 확인)' : escapeHtml(inquiry.name);
-  const addressLabel = inquiry.quick ? '지역' : '주소';
 
   return `
     <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f4f4f4; padding: 40px 0;">
@@ -79,7 +78,7 @@ const createInquiryFrom = (inquiry: Inquiry) => {
                     <td style="padding: 14px 0; border-bottom: 1px solid #f0f0f0;">
                       <table width="100%" cellpadding="0" cellspacing="0">
                         <tr>
-                          <td width="100" style="color: #888; font-size: 13px;">${addressLabel}</td>
+                          <td width="100" style="color: #888; font-size: 13px;">주소</td>
                           <td style="color: #1a1a1a; font-size: 14px; font-weight: 600;">${escapeHtml(inquiry.address)}</td>
                         </tr>
                       </table>

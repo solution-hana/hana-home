@@ -1,5 +1,22 @@
 import { ProfitValues } from '@/domains/business/profit/Profit';
 
+/**
+ * 새로 시작하는 발전소의 판매 단가(원/kWh, 장기계약 기준).
+ * 1차 출처로 확인된 값만 넣는다. 확인 전에는 null 로 두며, 그동안 계산기는 이 경우의 결과를 보여 주지 않는다.
+ */
+export const NEW_PLANT_CONTRACT_PRICE: number | null = 146.92;
+
+/**
+ * 위 단가의 뜻(화면에 같이 적는다).
+ * 2026년 1차 입찰 낙찰평균가 146.92원/kWh(SMP+1REC). 공단 공지 7166 첨부 1의 1쪽(광고 담당이 2026-12-30 원문 확인).
+ * 2027년 계약시장 가격은 아직 공고되지 않았으므로 참고값이다. REC 가중치는 곱하지 않는다. 자가용 PPA 계산에는 쓰지 않는다.
+ */
+export const NEW_PLANT_CONTRACT_PRICE_NOTE =
+  '참고 단가는 2026년 제1차 태양광 고정가격계약 경쟁입찰의 낙찰평균가 146.92원/kWh(SMP+1REC 기준, 출처: 한국에너지공단 재생에너지센터)입니다. ' +
+  '2027년 계약시장 가격은 아직 공고되지 않았습니다. ' +
+  '실제 단가는 입찰에서 뽑혀 계약할 때 정해지므로 아래 결과는 어림값입니다. ' +
+  'REC 가중치는 곱하지 않으며, 자가용 PPA에는 이 계산이 맞지 않습니다.';
+
 export const calcProfit = async (values: ProfitValues): Promise<{
   generationTime: number;
   rateOfReturn: number;
@@ -23,8 +40,15 @@ export const calcProfit = async (values: ProfitValues): Promise<{
 
   if (areaType.value !== 'land' && areaType.value !== 'building') return undefined;
 
-  const weight = calcRecWeight(areaType.value, capacity);
-  const smpRecRate = calcSmpRecRate(smpPrice, recPrice, weight);
+  let smpRecRate: number;
+  if (values.plantType === 'new') {
+    // 새로 시작하는 발전소: 현물(SMP·REC)이 아니라 장기계약 기준 단가로 계산한다. 확인된 단가가 없으면 계산하지 않는다.
+    if (NEW_PLANT_CONTRACT_PRICE === null) return undefined;
+    smpRecRate = NEW_PLANT_CONTRACT_PRICE;
+  } else {
+    const weight = calcRecWeight(areaType.value, capacity);
+    smpRecRate = calcSmpRecRate(smpPrice, recPrice, weight);
+  }
   const annualProfit = calcAnnualProfit(generationTime, smpRecRate, capacity);
   const rateOfReturn = calcRateOfReturn(annualProfit, capacity, constructionCost);
   const monthlyProfit = annualProfit / 12;

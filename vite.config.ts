@@ -8,7 +8,9 @@ import { CONTENT_ROUTES, SITEMAP_EXCLUDE, buildChangefreq, buildLastmod, buildPr
 
 const HOSTNAME = 'https://www.solutionhana.co.kr'
 
-const DISALLOWED_PATHS = ['/hana/back', '/support/notice/new', '/support/notice/edit', '/preparation']
+// '/hana/back' 과 '/preparation' 은 여기에 넣지 않는다. 수집을 막으면 검색 로봇이
+// vercel.json 의 X-Robots-Tag(noindex)를 읽지 못해 주소가 검색에 남는다.
+const DISALLOWED_PATHS = ['/support/notice/new', '/support/notice/edit']
 
 // https://vitejs.dev/config/
 export default defineConfig(async ({ command, mode }) => {

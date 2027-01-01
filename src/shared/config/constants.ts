@@ -191,7 +191,7 @@ export const FAQ_ITEMS: FAQ[] = [
   {
     id: 4,
     question: "RPS가 무엇인가요?",
-    answer: "RPS(신재생에너지 공급의무화 제도)는 태양광 설비로 생산한 전력을 판매하여 SMP(전력 판매대금)와 REC 수익을 창출하는 발전사업 방식입니다. 사업장 내 유휴부지나 건물 지붕을 활용해 전기 사용 여부와 관계없이 장기적인 수익 창출이 가능합니다.",
+    answer: "RPS(재생에너지 공급의무화 제도)는 일정 규모 이상의 발전사업자가 전기의 일부를 재생에너지로 공급하게 한 제도입니다. 2026년 말까지 REC를 발급받은 발전소는 전기 판매 대금과 REC 판매 대금을 받습니다. 2027년 1월 1일부터 발전사업허가를 새로 받는 곳은 REC가 나오지 않고, 입찰에서 선정되면 장기 고정가격으로 계약합니다.",
     isVisible: true,
   },
   {
@@ -203,7 +203,7 @@ export const FAQ_ITEMS: FAQ[] = [
   {
     id: 6,
     question: "REC란?",
-    answer: "태양광 발전 시 발급되는 신재생에너지 인증서로, RPS 의무가 있는 발전사에 별도로 판매하여 추가 수익 창출이 가능합니다.",
+    answer: "태양광 같은 재생에너지로 전기를 만들었다는 것을 증명하는 재생에너지 공급인증서입니다. 2026년 말까지 REC를 발급받은 발전소는 계속 발급받아 RPS 의무가 있는 발전사 등에 팔 수 있습니다. 2027년 1월 1일부터 발전사업허가를 새로 받는 곳에는 REC가 나오지 않습니다.",
     isVisible: true,
   },
   {
@@ -250,7 +250,7 @@ export const BUSINESS_ITEMS = [
     title: "발전사업 RPS",
     subtitle: "Renewable Portfolio Standard",
     description:
-      "정부의 의무공급제도에 따라 형성된 REC 시장을 통해 태양광 발전의 수익성을 지원합니다.",
+      "태양광으로 만든 전기를 파는 발전사업입니다. 2027년 1월 1일부터 허가를 새로 받는 곳은 입찰에서 선정되면 장기 고정가격으로 계약합니다.",
     image: "https://images.unsplash.com/photo-1545208942-e1c9c916524b?auto=format&fit=crop&w=1920&q=90",
     accent: "#E67E22",
     href: "/business/rps",
@@ -274,14 +274,16 @@ import tiktok from '@/assets/images/social/tiktok.png';
 import youtube from '@/assets/images/social/youtube.png';
 
 // Floating Action Button
+// 「영상·소식」 단추를 펼치면 나오는 우리 채널(보이는 순서 그대로)
 export const PROMOTION_NAV_LINKS = [
-  { name: '유튜브', image: youtube, url: COMPANY_YOUTUBE_URL },
-  { name: '틱톡', image: tiktok, url: COMPANY_TIKTOK_URL },
   { name: '블로그', image: blog, url: COMPANY_NAVER_BLOG_URL },
-  { name: '카카오톡', image: kakao, url: COMPANY_KAKAO_CHAT_URL },
-  { name: '스레드', image: thread, url: COMPANY_THREAD_URL },
+  { name: '유튜브', image: youtube, url: COMPANY_YOUTUBE_URL },
   { name: '인스타그램', image: instagram, url: COMPANY_INSTAGRAM_URL },
+  { name: '틱톡', image: tiktok, url: COMPANY_TIKTOK_URL },
+  { name: '스레드', image: thread, url: COMPANY_THREAD_URL },
 ];
+// 카톡 상담: 휴대폰은 아래 상담 줄에 있으므로 PC 화면의 펼침 목록에만 넣는다
+export const PROMOTION_KAKAO_LINK = { name: '카카오톡', image: kakao, url: COMPANY_KAKAO_CHAT_URL };
 
 // Supabase
 export const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
