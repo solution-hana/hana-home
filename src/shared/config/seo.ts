@@ -61,7 +61,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/business/rps': {
     title: '발전사업 RPS | (주)하나솔루션',
-    description: 'RPS는 태양광 발전 전력을 판매해 SMP와 REC 수익을 얻는 발전사업입니다. 유휴부지와 건물 지붕을 활용한 사업성 검토부터 인허가, 시공까지 지원합니다.',
+    description: '태양광으로 만든 전기를 파는 발전사업입니다. 2027년 1월 1일부터 발전사업허가를 새로 받는 곳은 입찰에서 선정되면 장기 고정가격으로 계약합니다. 사업성 검토부터 인허가, 시공까지 지원합니다.',
   },
   '/business/re100': {
     title: 'RE100 | (주)하나솔루션',
@@ -77,7 +77,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/business/profit-calculator': {
     title: '예상 수익 계산기 | (주)하나솔루션',
-    description: '설치 용량과 지역 조건을 입력해 태양광 발전 예상 수익과 전기요금 절감액을 계산해 보세요. SMP·REC 기준의 수익 구조를 함께 확인할 수 있습니다.',
+    description: '설치 주소와 용량을 넣어 태양광 발전 예상 수익을 어림해 보세요. 새로 시작하는 분은 장기계약 기준 참고 단가로, 이미 발전소가 있는 분은 SMP·REC 시세로 계산합니다.',
   },
 
   '/portfolio/ppa': {
