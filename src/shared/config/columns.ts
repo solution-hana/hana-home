@@ -3263,7 +3263,6 @@ export const COLUMNS: Column[] = [
         publishedAt: '2025-12-24',
       },
     ],
-    closing: '(주)하나솔루션 — 태양광·전기공사 전문. 수익 구조 비교를 안내해 드립니다.',
   },
   {
     slug: 'what-is-rec',
@@ -3455,7 +3454,6 @@ export const COLUMNS: Column[] = [
         publishedAt: '2026-12-26',
       },
     ],
-    closing: '(주)하나솔루션 — 태양광·전기공사 전문. 항목별 견적은 현장 확인 후 드립니다.',
   },
   {
     slug: 'how-to-read-solar-quote',
