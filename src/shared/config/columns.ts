@@ -104,8 +104,8 @@ export const COLUMNS: Column[] = [
         type: 'faq',
         items: [
           {
-            question: '다른 업체보다 kW당 단가가 싸면 항상 유리한가요?',
-            answer: '아닙니다. 포함 범위(토목, 접속 공사, 인허가, 보증)가 다르면 비교가 안 됩니다. 항목별 견적서로 비교해야 합니다.',
+            question: '100평 지붕이면 설치비용이 얼마인가요?',
+            answer: '넓이만으로는 정해지지 않습니다. 위 표처럼 같은 100평(330㎡)도 패널을 붙여 놓은 계산은 약 57~63kW이고, 공단 안내값으로 나누면 약 25kW입니다. 용량을 정하고 지붕 상태, 구조 검토, 한전 접속을 확인한 다음에 금액을 계산합니다.',
           },
           {
             question: '패널 가격만 알면 설치비용을 알 수 있나요?',
@@ -3799,7 +3799,7 @@ function latestDate(column: Column) {
 
 /**
  * 새로 올리거나 내용을 고친 글부터 count편.
- * 게시일과 최종 수정일 중 늦은 날짜로 고르고, 같으면 게시일이 늦은 글, 그다음 배열에 적힌 순서를 따른다
+ * 게시일과 최종 수정일 중 늦은 날짜로 고르고, 같으면 배열에 적힌 순서를 따른다
  */
 export function getLatestColumns(count: number) {
   return COLUMNS
@@ -3807,7 +3807,6 @@ export function getLatestColumns(count: number) {
     .sort(
       (a, b) =>
         latestDate(b.column).localeCompare(latestDate(a.column)) ||
-        b.column.publishedAt.localeCompare(a.column.publishedAt) ||
         a.index - b.index,
     )
     .slice(0, count)
