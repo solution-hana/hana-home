@@ -53,14 +53,19 @@ export function formatPhoneNumberInput(value: string): string {
 }
 
 // 동·리(또는 도로명의 로·길, 종로1가 같은 가) 뒤에 번지 숫자가 있어야 한다. '산 12', '읍내리(안마을) 12'도 받는다.
-const LOT_ADDRESS_REGEX = /[동리가로길]\s*(\([^)]*\)\s*)?(산\s*)?[0-9]/;
+// 숫자가 동네·길 이름의 일부면('팔복동3가', '중앙로12번길', '중앙로94나길') 번지로 보지 않는다.
+const LOT_ADDRESS_REGEX = /[동리가로길]\s*(\([^)]*\)\s*)?(산\s*)?[0-9]+(?![0-9]|가|동|리|로|길|[가-힣]길)/;
+
+// 주소 칸에 함께 적는 넓이·용량·층수('200평', '660㎡', '30kW', '3층'). 번지로 잘못 보지 않게 검사 전에 걷어 낸다.
+const SIZE_TEXT_REGEX =
+  /[0-9][0-9,.]*여?(평|층)|[0-9][0-9,.]*\s*여?\s*(평|㎡|m²|m2|kw)(?![가-힣a-z])/gi;
 
 /**
  * 지붕이나 땅을 찾을 수 있게 번지까지 적은 주소인지 검사한다.
  * 시·군이나 읍·면·동까지만 적은 주소는 거절한다. 실제로 있는 번지인지는 확인하지 않는다.
  */
 export function hasLotNumber(address: string): boolean {
-  return LOT_ADDRESS_REGEX.test((address ?? '').trim());
+  return LOT_ADDRESS_REGEX.test((address ?? '').replace(SIZE_TEXT_REGEX, '').trim());
 }
 
 /**
